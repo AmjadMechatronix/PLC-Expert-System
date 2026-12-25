@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="plcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2c3e50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a252f;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="ledGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2ecc71;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#27ae60;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="ledAmber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f1c40f;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d35400;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- DIN Rail Background -->
+  <rect x="0" y="130" width="400" height="40" fill="#7f8c8d" opacity="0.3" />
+  
+  <!-- Main PLC Body -->
+  <rect x="80" y="40" width="240" height="220" rx="12" fill="url(#plcGrad)" stroke="#34495e" stroke-width="3" />
+  
+  <!-- Top Terminal Blocks (Inputs) -->
+  <rect x="95" y="45" width="210" height="25" rx="4" fill="#34495e" />
+  <circle cx="110" cy="57" r="4" fill="#bdc3c7" />
+  <circle cx="130" cy="57" r="4" fill="#bdc3c7" />
+  <circle cx="150" cy="57" r="4" fill="#bdc3c7" />
+  <circle cx="170" cy="57" r="4" fill="#bdc3c7" />
+  <circle cx="190" cy="57" r="4" fill="#bdc3c7" />
+  <circle cx="210" cy="57" r="4" fill="#bdc3c7" />
+  <circle cx="230" cy="57" r="4" fill="#bdc3c7" />
+  <circle cx="250" cy="57" r="4" fill="#bdc3c7" />
+  <circle cx="270" cy="57" r="4" fill="#bdc3c7" />
+  <circle cx="290" cy="57" r="4" fill="#bdc3c7" />
+
+  <!-- Status Screen / Display Area -->
+  <rect x="105" y="85" width="190" height="70" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="2" />
+  <text x="200" y="112" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#38bdf8" text-anchor="middle">PLC SYSTEM CONTROLLER</text>
+  <text x="200" y="138" font-family="Arial, sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">READY / STANDBY</text>
+
+  <!-- Status Indicator LEDs -->
+  <circle cx="115" cy="175" r="5" fill="url(#ledGreen)" />
+  <text x="125" y="179" font-family="Arial, sans-serif" font-size="10" fill="#cbd5e1">RUN</text>
+
+  <circle cx="165" cy="175" r="5" fill="#475569" />
+  <text x="175" y="179" font-family="Arial, sans-serif" font-size="10" fill="#cbd5e1">STOP</text>
+
+  <circle cx="215" cy="175" r="5" fill="url(#ledAmber)" />
+  <text x="225" y="179" font-family="Arial, sans-serif" font-size="10" fill="#cbd5e1">COMM</text>
+
+  <circle cx="270" cy="175" r="5" fill="#e74c3c" opacity="0.3" />
+  <text x="280" y="179" font-family="Arial, sans-serif" font-size="10" fill="#cbd5e1">ERR</text>
+
+  <!-- Bottom Terminal Blocks (Outputs) -->
+  <rect x="95" y="230" width="210" height="25" rx="4" fill="#34495e" />
+  <circle cx="110" cy="242" r="4" fill="#bdc3c7" />
+  <circle cx="130" cy="242" r="4" fill="#bdc3c7" />
+  <circle cx="150" cy="242" r="4" fill="#bdc3c7" />
+  <circle cx="170" cy="242" r="4" fill="#bdc3c7" />
+  <circle cx="190" cy="242" r="4" fill="#bdc3c7" />
+  <circle cx="210" cy="242" r="4" fill="#bdc3c7" />
+  <circle cx="230" cy="242" r="4" fill="#bdc3c7" />
+  <circle cx="250" cy="242" r="4" fill="#bdc3c7" />
+  <circle cx="270" cy="242" r="4" fill="#bdc3c7" />
+  <circle cx="290" cy="242" r="4" fill="#bdc3c7" />
+
+  <!-- Ethernet Port representation -->
+  <rect x="180" y="195" width="40" height="25" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
+</svg>

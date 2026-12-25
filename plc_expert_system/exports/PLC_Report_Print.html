@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8">
+    <title>تقرير التوصية الفنية — Schneider Electric TM221CE24T</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; padding: 25px; color: #1e293b; line-height: 1.6; }
+        .header { border-bottom: 3px solid #00965e; padding-bottom: 12px; margin-bottom: 20px; }
+        .title { font-size: 24px; font-weight: bold; color: #0f172a; margin: 0; }
+        .sub { font-size: 13px; color: #64748b; margin-top: 4px; }
+        .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px; margin-bottom: 18px; }
+        .winner-box { background: #f0fdf4; border: 2px solid #10b981; border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: right; font-size: 13px; }
+        th { background: #1e293b; color: white; }
+        .badge { background: #00965e; color: white; padding: 3px 8px; border-radius: 6px; font-weight: bold; font-size: 12px; }
+        @media print { .no-print { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="no-print" style="margin-bottom: 15px; text-align: left;">
+        <button onclick="window.print()" style="background:#00965e; color:white; border:none; padding:10px 20px; border-radius:8px; font-weight:bold; cursor:pointer;">🖨️ طباعة أو حفظ PDF</button>
+    </div>
+
+    <div class="header">
+        <h1 class="title">مستشار PLC الذكي — تقرير التوصية المعتمدة</h1>
+        <div class="sub">مشروع مادة الأنظمة الخبيرة | إشراف الدكتور: أحمد العرشي | تاريخ التقرير: 2026-09-24 21:48</div>
+    </div>
+
+    <div class="card">
+        <strong>بيانات المشروع:</strong> آلة تعبئة أدوية &nbsp;|&nbsp; 
+        <strong>الجهة المشرفة:</strong> مصنع الأتمتة المتقدمة &nbsp;|&nbsp; 
+        <strong>نوع النظام:</strong> production_line
+    </div>
+
+    <div class="winner-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <span class="badge">التوصية المعتمدة</span>
+                <h2 style="margin:8px 0 4px 0; color:#0f172a; font-size:22px;">Schneider Electric TM221CE24T</h2>
+                <div style="font-size:13px; color:#475569;">سلسلة Modicon M221 • صناعة France • السعر التقديري: $370</div>
+            </div>
+            <div style="font-size:32px; font-weight:bold; color:#00965e; text-align:center;">
+                83.3%
+                <div style="font-size:11px; color:#64748b;">نسبة التوافق الهندسي</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-top:0; color:#0f172a;">التبرير الهندسي المعتمد (Explanation Facility):</h3>
+        <ul><li style='margin-bottom:6px;'>تطابق تام مع سقف الميزانية التقديرية ($370 ضمن فئة Medium).</li><li style='margin-bottom:6px;'>دعم مدمج أصيل لبروتوكول الشبكة المعتمد (Ethernet).</li><li style='margin-bottom:6px;'>معمارية معيارية قابلة للتوسع وتزامن السيور وخطوط الإنتاج المتتابعة.</li></ul>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-top:0; color:#0f172a;">مصفوفة المقارنة الفنية (المواصفات والبدائل):</h3>
+        <table>
+            <tr>
+                <th>المعيار</th>
+                <th style="background:#00965e;">الفائز: TM221CE24T</th>
+                <th>بديل: CP1L-EM40DT-D (76.7%)</th><th>بديل: CPU 1214C DC/DC/DC (73.3%)</th>
+            </tr>
+            <tr>
+                <td>المداخل والمخارج الرقمية</td>
+                <td><strong>14 DI / 10 DO (Transistor)</strong></td>
+                <td>24 DI / 16 DO</td><td>14 DI / 10 DO</td>
+            </tr>
+            <tr>
+                <td>المداخل والمخارج التماثلية</td>
+                <td>2 AI / 0 AO</td>
+                <td>2 AI / 0 AO</td><td>2 AI / 0 AO</td>
+            </tr>
+            <tr>
+                <td>التحكم الحركي (HSC / PTO)</td>
+                <td>4 HSC / 2 PTO</td>
+                <td>4 HSC / 2 PTO</td><td>6 HSC / 4 PTO</td>
+            </tr>
+            <tr>
+                <td>شبكات الاتصال المدمجة</td>
+                <td>Ethernet, Modbus TCP, Serial</td>
+                <td>Ethernet, Modbus TCP, FINS/TCP</td><td>Profinet, Modbus TCP, OPC UA</td>
+            </tr>
+            <tr>
+                <td>جهد التغذية والتوسع</td>
+                <td>24VDC • يدعم التوسعة</td>
+                <td>24VDC</td><td>24VDC</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-top:0; color:#0f172a;">عينة من قواعد الاستبعاد المنطقي (Hard Elimination Trace):</h3>
+        <p style="font-size:12px; color:#64748b;">يوضح هذا القسم كيف قام محرك الاستدلال للأمام باستبعاد بقية الأجهزة بناءً على الشروط الصارمة:</p>
+        <ul style="font-size:12px;"><li><strong>Siemens LOGO! 8 12/24RCE:</strong> عدد المداخل الرقمية المدمجة (8 DI) أقل من الحد الأدنى المطلوب للمشروع (14 DI).</li><li><strong>Siemens LOGO! 8 230RCE:</strong> عدد المداخل الرقمية المدمجة (8 DI) أقل من الحد الأدنى المطلوب للمشروع (14 DI).</li><li><strong>Siemens CPU 1211C DC/DC/DC:</strong> عدد المداخل الرقمية المدمجة (6 DI) أقل من الحد الأدنى المطلوب للمشروع (14 DI).</li><li><strong>Siemens CPU 1212C AC/DC/RLY:</strong> عدد المداخل الرقمية المدمجة (8 DI) أقل من الحد الأدنى المطلوب للمشروع (14 DI).</li><li><strong>Schneider Electric SR3B261BD:</strong> نوع مخارج الجهاز (Relay) لا يطابق نوع المخرج المشترط للمشروع (Transistor).</li></ul>
+    </div>
+</body>
+</html>
