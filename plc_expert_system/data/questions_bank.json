@@ -1,0 +1,715 @@
+{
+  "sections": [
+    {"id": "metadata", "title_ar": "بيانات المشروع العامة", "order": 1, "icon": "assignment"},
+    {"id": "system_type", "title_ar": "نوع النظام والتطبيق الصناعي", "order": 2, "icon": "precision_manufacturing"},
+    {"id": "digital_inputs", "title_ar": "المداخل الرقمية (Digital Inputs)", "order": 3, "icon": "login"},
+    {"id": "digital_outputs", "title_ar": "المخارج الرقمية (Digital Outputs)", "order": 4, "icon": "logout"},
+    {"id": "analog_io", "title_ar": "الإشارات التماثلية (Analog I/O)", "order": 5, "icon": "tune"},
+    {"id": "motion_control", "title_ar": "التحكم بالحركة عالي السرعة", "order": 6, "icon": "speed"},
+    {"id": "communication", "title_ar": "الاتصال والشبكات الصناعية", "order": 7, "icon": "hub"},
+    {"id": "power_environment", "title_ar": "التغذية الكهربائية والبيئة التشغيلية", "order": 8, "icon": "bolt"},
+    {"id": "budget_expansion_brand", "title_ar": "الميزانية والتوسع والعلامة التجارية", "order": 9, "icon": "savings"}
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "section": "metadata",
+      "text_ar": "ما هو اسم المشروع أو التطبيق الصناعي؟",
+      "subtext_ar": "يُستخدم في ترويسة التقرير النهائي المطبوع (PDF/Excel)",
+      "type": "text",
+      "default": "مشروع خط تعبئة وتغليف آلي",
+      "maps_to_field": "project_name",
+      "weight": 0
+    },
+    {
+      "id": "Q02",
+      "section": "metadata",
+      "text_ar": "ما هو اسم المنشأة أو المصنع والمهندس المسؤول؟",
+      "subtext_ar": "بيانات التوثيق والاعتماد الهندسي",
+      "type": "text",
+      "default": "مصنع الأتمتة الصناعية — م. المشرف",
+      "maps_to_field": "plant_engineer",
+      "weight": 0
+    },
+    {
+      "id": "Q03",
+      "section": "metadata",
+      "text_ar": "ما هي البيئة التشغيلية العامة للماكينة؟",
+      "subtext_ar": "تحديد طبيعة بيئة العمل للأرشفة الهندسية",
+      "type": "single_choice",
+      "options": [
+        {"value": "clean_room", "label_ar": "ورشة داخلية نظيفة ومكيفة", "desc_ar": "بيئة قياسية منخفضة الغبار والرطوبة"},
+        {"value": "standard_factory", "label_ar": "صالة مصنع إنتاجي اعتيادية", "desc_ar": "بيئة صناعية عامة داخل لوحة تحكم مغلقة"},
+        {"value": "harsh_outdoor", "label_ar": "بيئة شاقة أو خارجية (حرارة وغبار)", "desc_ar": "محطات ضخ، مقالع، أو بيئات مكشوفة"}
+      ],
+      "maps_to_field": "environment_notes",
+      "default": "standard_factory",
+      "weight": 0
+    },
+    {
+      "id": "Q04",
+      "section": "system_type",
+      "text_ar": "ما هو التصنيف المعماري للنظام المراد التحكم به؟",
+      "subtext_ar": "يحدد فئة المعالج وسعة الذاكرة وسرعة دورة المعالجة",
+      "type": "single_choice",
+      "options": [
+        {"value": "standalone", "label_ar": "آلة منفردة مستقلة (Standalone)", "desc_ar": "ماكينة تعبئة، مضخة، أو محطة لحام واحدة مدمجة"},
+        {"value": "production_line", "label_ar": "خط إنتاج متسلسل (Production Line)", "desc_ar": "سيور ناقلة متزامنة، محطات متتالية، وشبكة حقلية"},
+        {"value": "scada_plant", "label_ar": "منظومة مصنع كاملة أو سكادا (SCADA)", "desc_ar": "تحكم مركزي بالمصنع، معالجة دفعات، وقواعد بيانات"},
+        {"value": "retrofit", "label_ar": "تحديث واستبدال نظام قديم (Retrofit)", "desc_ar": "استبدال وحدة قديمة (مثل S7-300) مع الإبقاء على اللوحة"}
+      ],
+      "maps_to_field": "system_type",
+      "weight": 25
+    },
+    {
+      "id": "Q05",
+      "section": "system_type",
+      "text_ar": "ما هي درجة تعقيد العمليات المنطقية والتسلسلية؟",
+      "subtext_ar": "لتقدير سعة ذاكرة الكود المطلوبة (Program Memory)",
+      "type": "single_choice",
+      "options": [
+        {"value": "simple_logic", "label_ar": "بسيطة إلى متوسطة (أقل من 200 تعليمة)", "desc_ar": "تحكم بالمؤقتات والعدادات والريليهات"},
+        {"value": "complex_logic", "label_ar": "معقدة متقدمة (معادلات رياضية ومصفوفات)", "desc_ar": "تتطلب معالجة حسابية سريعة وخوارزميات مخصصة"}
+      ],
+      "maps_to_field": "logic_complexity",
+      "weight": 10
+    },
+    {
+      "id": "Q06",
+      "section": "system_type",
+      "text_ar": "هل يتطلب المشروع أي حركة دقيقة بمحركات السيرفو أو التزامن؟",
+      "subtext_ar": "يحدد مسار الأسئلة التخصصية للتحكم الحركي",
+      "type": "single_choice",
+      "options": [
+        {"value": "yes", "label_ar": "نعم، يتضمن سيرفو أو إنكودر سريع", "desc_ar": "يتطلب مخارج ترانزستور أو شبكة تزامن IRT"},
+        {"value": "no", "label_ar": "لا، محركات حثية عادية أو صمامات", "desc_ar": "لا حاجة لمخارج نبضية سريعة"}
+      ],
+      "maps_to_field": "has_motion",
+      "weight": 15
+    },
+    {
+      "id": "Q07",
+      "section": "system_type",
+      "text_ar": "ما هو زمن استجابة دورة المعالجة (Scan Time) المستهدف؟",
+      "subtext_ar": "سرعة مسح البرنامج وتنفيذ المدخلات والمخارج (OB1)",
+      "type": "single_choice",
+      "options": [
+        {"value": "standard", "label_ar": "اعتيادي (5ms إلى 15ms)", "desc_ar": "مناسب لـ 90% من التطبيقات الصناعية العامة"},
+        {"value": "ultra_fast", "label_ar": "فائق السرعة (أقل من 2ms)", "desc_ar": "للتطبيقات فائقة السرعة والمزامنة الدقيقة"}
+      ],
+      "maps_to_field": "scan_time_req",
+      "weight": 15
+    },
+    {
+      "id": "Q08",
+      "section": "digital_inputs",
+      "text_ar": "كم عدد نقاط المداخل الرقمية (Digital Inputs - DI) التي تحتاجها؟",
+      "subtext_ar": "لحساسات التقارب، أزرار التشغيل، قواطع النهاية (Limit Switches)",
+      "type": "single_choice",
+      "options": [
+        {"value": "6", "label_ar": "حتى 6 مداخل", "desc_ar": "تطبيقات مدمجة وصغيرة جداً"},
+        {"value": "8", "label_ar": "من 7 إلى 8 مداخل", "desc_ar": "الحجم القياسي للماكينات الصغيرة"},
+        {"value": "14", "label_ar": "من 9 إلى 14 مدخل", "desc_ar": "الحجم الأكثر شيوعاً في الماكينات المتوسطة"},
+        {"value": "16", "label_ar": "من 15 إلى 16 مدخل", "desc_ar": "ماكينات متقدمة بعدد حساسات وافر"},
+        {"value": "24", "label_ar": "أكثر من 16 مدخل (24 فأكثر)", "desc_ar": "خطوط وماكينات كبيرة تتطلب كثافة نقاط عالية"}
+      ],
+      "maps_to_field": "required_di_min",
+      "weight": 25
+    },
+    {
+      "id": "Q09",
+      "section": "digital_inputs",
+      "text_ar": "ما هو الجهد الكهربائي المعتمد لإشارات الدخل الرقمية؟",
+      "subtext_ar": "معظم أجهزة الـ PLC تدعم 24VDC بشكل قياسي",
+      "type": "single_choice",
+      "options": [
+        {"value": "24VDC", "label_ar": "24V DC (المعيار الصناعي الآمن)", "desc_ar": "جهد التحكم القياسي والأكثر أماناً وموثوقية"},
+        {"value": "220VAC", "label_ar": "115/230V AC (مباشر من المصدر)", "desc_ar": "تطبيقات خاصة بدون مزود قدرة 24V"}
+      ],
+      "maps_to_field": "di_voltage",
+      "weight": 10
+    },
+    {
+      "id": "Q10",
+      "section": "digital_inputs",
+      "text_ar": "ما هو نوع الحساسات الشائع في مشروعك (PNP أم NPN)؟",
+      "subtext_ar": "PNP = معيار أوروبي (Sink)، NPN = معيار آسيوي (Source)",
+      "type": "single_choice",
+      "options": [
+        {"value": "pnp", "label_ar": "PNP (Positive Switching)", "desc_ar": "المعيار الأوروبي المعتمد في Siemens و Schneider"},
+        {"value": "npn", "label_ar": "NPN (Negative Switching)", "desc_ar": "شائع في الماكينات التايوانية واليابانية"},
+        {"value": "bi_directional", "label_ar": "ثنائي الاتجاه (Sink/Source متوافق)", "desc_ar": "يقبل كلا النوعين بالتبديل في التوصيل"}
+      ],
+      "maps_to_field": "di_polarity",
+      "weight": 5
+    },
+    {
+      "id": "Q11",
+      "section": "digital_inputs",
+      "text_ar": "هل تحتاج مداخل مقاطعة سريعة (Hardware Interrupt Inputs)؟",
+      "subtext_ar": "لالتقاط إشارات فورية فائقة السرعة تتجاوز زمن دورة المسح",
+      "type": "single_choice",
+      "options": [
+        {"value": "yes", "label_ar": "نعم، ضرورية لإشارات التوقف اللحظي والفرز", "desc_ar": "تتطلب معالجات تدعم مقاطعة الأجهزة"},
+        {"value": "no", "label_ar": "لا، المسح الدوري العادي كافٍ تماماً", "desc_ar": "إشارات عادية لا تحتاج لمعالجة مجهرية"}
+      ],
+      "maps_to_field": "needs_interrupts",
+      "weight": 10
+    },
+    {
+      "id": "Q12",
+      "section": "digital_inputs",
+      "text_ar": "ما هي نسبة السعة الاحتياطية (Spare Margin) المفضلة في المداخل؟",
+      "subtext_ar": "معيار هندسي لضمان إمكانية إضافة حساسات لاحقاً",
+      "type": "single_choice",
+      "options": [
+        {"value": "0", "label_ar": "0% — مطابقة تامة بدون فائض (اقتصادي)", "desc_ar": "لتفادي أي زيادة في تكلفة الوحدة"},
+        {"value": "20", "label_ar": "20% إلى 25% احتياطي موصى به", "desc_ar": "المعيار الهندسي الأكثر توازناً"},
+        {"value": "40", "label_ar": "40% فأكثر (تطوير مستقبلي واسع)", "desc_ar": "للمشاريع القابلة للتوسع في المراحل القادمة"}
+      ],
+      "maps_to_field": "di_spare_margin",
+      "weight": 5
+    },
+    {
+      "id": "Q13",
+      "section": "digital_outputs",
+      "text_ar": "كم عدد نقاط المخارج الرقمية (Digital Outputs - DO) المطلوبة؟",
+      "subtext_ar": "لتشغيل الكونتاكتورات، البلوف الهوائية، لمبات الإشارة، والإنذار",
+      "type": "single_choice",
+      "options": [
+        {"value": "4", "label_ar": "حتى 4 مخارج", "desc_ar": "أنظمة مدمجة خفيفة"},
+        {"value": "6", "label_ar": "من 5 إلى 6 مخارج", "desc_ar": "تجهيز قياسي للماكينات الصغيرة"},
+        {"value": "10", "label_ar": "من 7 إلى 10 مخارج", "desc_ar": "الحجم المتوسط الأكثر طلباً"},
+        {"value": "12", "label_ar": "من 11 إلى 12 مخرج", "desc_ar": "تجهيز صناعي متقدم"},
+        {"value": "16", "label_ar": "16 مخرجاً فأكثر", "desc_ar": "خطوط إنتاج بمشغلات وصمامات متعددة"}
+      ],
+      "maps_to_field": "required_do_min",
+      "weight": 25
+    },
+    {
+      "id": "Q14",
+      "section": "digital_outputs",
+      "text_ar": "ما هو نوع المخارج الرقمية المطلوب (Relay أم Transistor)؟",
+      "subtext_ar": "قاعدة استبعاد صارمة تؤثر مباشرة على نوع الأحمال والسرعة",
+      "type": "single_choice",
+      "options": [
+        {"value": "Relay", "label_ar": "ريليه (Relay) — كهروميكانيكي متين", "desc_ar": "يتحمل أحمال AC/DC حتى 2A وفولتيات مختلفة"},
+        {"value": "Transistor", "label_ar": "ترانزستور (Transistor / Solid State)", "desc_ar": "سرعة تبديل فائقة، لا يتآكل، ومثالي للنبضات والسيرفو"},
+        {"value": "Any", "label_ar": "أي نوع ملائم (حسب التكلفة والمواصفات)", "desc_ar": "قبول أي تقنية مخرج متوافقة مع المتطلبات"}
+      ],
+      "maps_to_field": "output_type",
+      "weight": 30
+    },
+    {
+      "id": "Q15",
+      "section": "digital_outputs",
+      "text_ar": "ما هو أقصى تيار مستمر تحتاجه للنقطة الواحدة للمخرج؟",
+      "subtext_ar": "لحماية مخارج الـ PLC من الاحتراق بالأحمال الحثية",
+      "type": "single_choice",
+      "options": [
+        {"value": "low", "label_ar": "تيار منخفض (أقل من 0.5A)", "desc_ar": "مخارج ترانزستور عادية أو ريليهات وسيطة"},
+        {"value": "high", "label_ar": "تيار عالٍ (1A إلى 2A)", "desc_ar": "يتطلب مخارج ريليه قوية أو بطاقات قدرة"}
+      ],
+      "maps_to_field": "do_current_rating",
+      "weight": 10
+    },
+    {
+      "id": "Q16",
+      "section": "digital_outputs",
+      "text_ar": "ما هو معدل تكرار فتح وإغلاق المخارج أثناء دورة الإنتاج؟",
+      "subtext_ar": "التبديل عالي التردد يتلف الريليهات الميكانيكية سريعاً",
+      "type": "single_choice",
+      "options": [
+        {"value": "slow", "label_ar": "معدل عادي / بطيء (عدة مرات في الدقيقة)", "desc_ar": "مناسب لمخارج الريليه الكهروميكانيكية"},
+        {"value": "fast_switching", "label_ar": "معدل فائق وسريع (نبضات أو مئات المرات في الدقيقة)", "desc_ar": "يلزم استخدام مخارج ترانزستور إلكترونية"}
+      ],
+      "maps_to_field": "switching_rate",
+      "weight": 15
+    },
+    {
+      "id": "Q17",
+      "section": "digital_outputs",
+      "text_ar": "هل تشترط وجود حماية إلكترونية ضد قصر الدائرة (Short-Circuit)؟",
+      "subtext_ar": "حماية مدمجة في مخارج الترانزستور الصناعية المتطورة",
+      "type": "single_choice",
+      "options": [
+        {"value": "yes", "label_ar": "نعم، مفضلة لسلامة الكابينة وتقليل الأعطال", "desc_ar": "فئات معالجات حديثة"},
+        {"value": "no", "label_ar": "لا، الحماية الخارجية بالفيوزات كافية", "desc_ar": "تصميم كلاسيكي اعتيادي"}
+      ],
+      "maps_to_field": "short_circuit_prot",
+      "weight": 5
+    },
+    {
+      "id": "Q18",
+      "section": "digital_outputs",
+      "text_ar": "هل تحتاج نسبة سعة احتياطية في المخارج الرقمية؟",
+      "subtext_ar": "لإضافة صمامات أو مؤشرات إنذار جديدة مستقبلاً",
+      "type": "single_choice",
+      "options": [
+        {"value": "0", "label_ar": "0% — بدون سعة فائضة (كلفة دنيا)", "desc_ar": "مخارج تكفي الحاجة الحالية تماماً"},
+        {"value": "20", "label_ar": "20% سعة إضافية موصى بها", "desc_ar": "تجهيز آمن للتعديلات الميدانية"}
+      ],
+      "maps_to_field": "do_spare_margin",
+      "weight": 5
+    },
+    {
+      "id": "Q19",
+      "section": "analog_io",
+      "text_ar": "هل يتطلب المشروع قراءة أو تحكم بإشارات تماثلية (Analog)؟",
+      "subtext_ar": "حساسات ضغط، مستوى، حرارة، أو سرعة إنفرتر (VFD)",
+      "type": "single_choice",
+      "options": [
+        {"value": "yes", "label_ar": "نعم، يتضمن حساسات أو تحكم تماثلي", "desc_ar": "سيتم تفعيل أسئلة الدقة والقنوات التماثلية"},
+        {"value": "no", "label_ar": "لا، كل الإشارات رقمية (ON/OFF) فقط", "desc_ar": "سيتم تخطي قسم الإشارات التماثلية تلقائياً"}
+      ],
+      "maps_to_field": "has_analog",
+      "weight": 25
+    },
+    {
+      "id": "Q20",
+      "section": "analog_io",
+      "text_ar": "كم عدد قنوات المداخل التماثلية (Analog Inputs - AI) المطلوبة؟",
+      "subtext_ar": "لقراءة الإشارات المستمرة من حساسات الميدان",
+      "type": "single_choice",
+      "options": [
+        {"value": "0", "label_ar": "0 (لا أحتاج مداخل تماثلية مدمجة)", "desc_ar": "وحدات رقمية فقط"},
+        {"value": "2", "label_ar": "قناتان (2 Channels مدمجة)", "desc_ar": "مثل S7-1200 أو TM221 قياسياً"},
+        {"value": "4", "label_ar": "4 قنوات تماثلية", "desc_ar": "مثل LOGO! أو DVP-SX2"},
+        {"value": "6", "label_ar": "6 قنوات تماثلية فأكثر", "desc_ar": "مثل Zelio SR3 أو معالجات متقدمة"}
+      ],
+      "skip_if": [{"question_id": "Q19", "answer_equals": "no"}],
+      "maps_to_field": "required_ai_min",
+      "weight": 25
+    },
+    {
+      "id": "Q21",
+      "section": "analog_io",
+      "text_ar": "ما هو معيار الإشارة التماثلية الشائع في حساساتك؟",
+      "subtext_ar": "معظم المعالجات تدعم 0-10V كجهد قياسي مدمج",
+      "type": "single_choice",
+      "options": [
+        {"value": "voltage_0_10v", "label_ar": "جهد (0-10V DC) — المدمج الأكثر شيوعاً", "desc_ar": "مدعوم مدمجاً في أغلب معالجات سيمنز وشنايدر"},
+        {"value": "current_4_20ma", "label_ar": "تيار (4-20mA) — مقاوم للتشويش والمسافات", "desc_ar": "قد يتطلب مقاومات تحويل أو كروت تخصصية"},
+        {"value": "rtd_temperature", "label_ar": "حساسات حرارة مباشرة (PT100 / Thermocouple)", "desc_ar": "تتطلب كروت حرارة مخصصة"}
+      ],
+      "skip_if": [{"question_id": "Q19", "answer_equals": "no"}],
+      "maps_to_field": "analog_signal_type",
+      "weight": 15
+    },
+    {
+      "id": "Q22",
+      "section": "analog_io",
+      "text_ar": "كم عدد قنوات المخارج التماثلية (Analog Outputs - AO) المطلوبة؟",
+      "subtext_ar": "للتحكم المستمر بسرعة محرك VFD أو فتحة بلف تدريجي (0-100%)",
+      "type": "single_choice",
+      "options": [
+        {"value": "0", "label_ar": "0 (لا أحتاج مخارج تماثلية مدمجة)", "desc_ar": "التحكم بالسرعات يتم عبر شبكة أو لا يوجد"},
+        {"value": "1", "label_ar": "مخرج تماثلي واحد (1 AO)", "desc_ar": "للتحكم بمغير سرعة واحد رئيسي"},
+        {"value": "2", "label_ar": "مخرجان تماثليان أو أكثر (2+ AO)", "desc_ar": "مثل Delta DVP-SX2 أو بطاقات توسعة"}
+      ],
+      "skip_if": [{"question_id": "Q19", "answer_equals": "no"}],
+      "maps_to_field": "required_ao_min",
+      "weight": 20
+    },
+    {
+      "id": "Q23",
+      "section": "analog_io",
+      "text_ar": "ما هي دقة التحويل الرقمي التماثلي (ADC Resolution) المطلوبة؟",
+      "subtext_ar": "الدقة تؤثر على حساسية قراءة التغيرات الطفيفة",
+      "type": "single_choice",
+      "options": [
+        {"value": "standard_10bit", "label_ar": "10-bit قياسية (1024 خطوة)", "desc_ar": "كافية جداً للتطبيقات العامة ومستويات الخزانات"},
+        {"value": "high_12_16bit", "label_ar": "12 إلى 16-bit عالية الدقة", "desc_ar": "لقياسات الوزن والضغط المخبري فائق الدقة"}
+      ],
+      "skip_if": [{"question_id": "Q19", "answer_equals": "no"}],
+      "maps_to_field": "adc_resolution",
+      "weight": 10
+    },
+    {
+      "id": "Q24",
+      "section": "analog_io",
+      "text_ar": "هل تفضل وجود خوارزمية PID مدمجة للتحكم التناسبي المغلق؟",
+      "subtext_ar": "للتحكم الآلي المستمر بالحرارة، الضغط، وسرعة التدفق",
+      "type": "single_choice",
+      "options": [
+        {"value": "yes", "label_ar": "نعم، مطلوبة لضبط العمليات الحلقية المغلقة", "desc_ar": "معالجات تدعم PID Auto-tuning"},
+        {"value": "no", "label_ar": "لا، تحكم عادي خطوي يكفي", "desc_ar": "لا حاجة لمكتبات PID المعقدة"}
+      ],
+      "skip_if": [{"question_id": "Q19", "answer_equals": "no"}],
+      "maps_to_field": "needs_pid",
+      "weight": 10
+    },
+    {
+      "id": "Q25",
+      "section": "motion_control",
+      "text_ar": "هل يتضمن المشروع محركات سيرفو (Servo) أو محركات خطوية (Stepper)؟",
+      "subtext_ar": "بوابة قسم التحكم الحركي المتقدم",
+      "type": "single_choice",
+      "options": [
+        {"value": "yes", "label_ar": "نعم، يوجد تحكم حركي وتحديد مواضع دقيق", "desc_ar": "سيتم تفعيل أسئلة المحاور والنبضات السريعة"},
+        {"value": "no", "label_ar": "لا، لا توجد محركات سيرفو في المشروع", "desc_ar": "سيتم استبعاد أسئلة التحكم بالحركة بالكامل"}
+      ],
+      "maps_to_field": "needs_motion_control",
+      "weight": 25
+    },
+    {
+      "id": "Q26",
+      "section": "motion_control",
+      "text_ar": "كم عدد محاور الحركة (Motion Axes) التي تريد التحكم بها؟",
+      "subtext_ar": "كل محور سيرفو يحتاج إلى مخرج نبضات (Pulse) ومخرج اتجاه (Dir)",
+      "type": "single_choice",
+      "options": [
+        {"value": "1", "label_ar": "محور واحد (1 Axis)", "desc_ar": "سير تغذية أو مقص واحد"},
+        {"value": "2", "label_ar": "محوران (2 Axes - X/Y)", "desc_ar": "طاولة إحداثيات ثنائية أو ذراع سحب"},
+        {"value": "3-4", "label_ar": "3 إلى 4 محاور (X/Y/Z/Rotary)", "desc_ar": "ماكينة CNC مدمجة أو روبوت قطف وفرز"},
+        {"value": "more", "label_ar": "أكثر من 4 محاور متزامنة", "desc_ar": "تتطلب شبكة حقلية متزامنة مثل CANopen أو EtherCAT"}
+      ],
+      "skip_if": [{"question_id": "Q25", "answer_equals": "no"}],
+      "maps_to_field": "motion_axes_count",
+      "weight": 20
+    },
+    {
+      "id": "Q27",
+      "section": "motion_control",
+      "text_ar": "ما هو أسلوب الربط والتحكم بمحركات السيرفو المفضل لديك؟",
+      "subtext_ar": "نبضات فيزيائية سريعة PTO أم بروتوكول شبكي ناقل",
+      "type": "single_choice",
+      "options": [
+        {"value": "pto_pulse", "label_ar": "قطار النبضات السريعة (Pulse Train Output - PTO)", "desc_ar": "الأسلوب الكلاسيكي الاقتصادي عبر مخارج ترانزستور"},
+        {"value": "fieldbus_motion", "label_ar": "شبكة حقلية متزامنة (Profinet IRT / CANopen / EtherCAT)", "desc_ar": "توصيل كابل شبكة واحد يوفر الأسلاك ويدعم التزامن التام"}
+      ],
+      "skip_if": [{"question_id": "Q25", "answer_equals": "no"}],
+      "maps_to_field": "motion_control_method",
+      "weight": 20
+    },
+    {
+      "id": "Q28",
+      "section": "motion_control",
+      "text_ar": "كم عدد مخارج النبضات عالية السرعة (Pulse Outputs) المدمجة المطلوبة؟",
+      "subtext_ar": "يحدد شرط مطابقة حقل `pulse_outputs` في قاعدة المعرفة",
+      "type": "single_choice",
+      "options": [
+        {"value": "0", "label_ar": "0 (التحكم عبر شبكة أو إنفرتر عادي)", "desc_ar": "لا حاجة لمخارج نبضات"},
+        {"value": "2", "label_ar": "مخرجان نبضيان (2 Pulse Outputs)", "desc_ar": "مثل Schneider M221 أو Delta SS2-T"},
+        {"value": "4", "label_ar": "4 مخارج نبضية فأكثر (4+ Pulse Outputs)", "desc_ar": "مثل S7-1200 أو Delta DVP-SV أو Mitsubishi FX5U"}
+      ],
+      "skip_if": [{"question_id": "Q25", "answer_equals": "no"}],
+      "maps_to_field": "required_pulse_outputs_min",
+      "weight": 25
+    },
+    {
+      "id": "Q29",
+      "section": "motion_control",
+      "text_ar": "هل تحتاج قنوات عداد سريع (High-Speed Counters - HSC) لقراءة إنكودر؟",
+      "subtext_ar": "لقراءة المشفر الدوار (Encoder) لحساب المسافات والسرعة الحقيقية",
+      "type": "single_choice",
+      "options": [
+        {"value": "0", "label_ar": "لا أحتاج عدادات سريعة (0 HSC)", "desc_ar": "حسابات المسافات غير مطلوبة أو تتم خارجياً"},
+        {"value": "2", "label_ar": "قناتان (2 HSC)", "desc_ar": "لقراءة إنكودر لخطين أو مرحلتين"},
+        {"value": "4", "label_ar": "4 إلى 6 قنوات عداد سريع (4+ HSC)", "desc_ar": "تغطية شاملة لجميع محاور الحركة ومراقبة السرعات"}
+      ],
+      "skip_if": [{"question_id": "Q25", "answer_equals": "no"}],
+      "maps_to_field": "required_hsc_min",
+      "weight": 20
+    },
+    {
+      "id": "Q30",
+      "section": "motion_control",
+      "text_ar": "ما هو الحد الأدنى لتردد العدادات السريعة (HSC Frequency) المطلوب؟",
+      "subtext_ar": "التردد يحدد أقصى سرعة دوران للمحرك يمكن رصدها دون فقد نبضات",
+      "type": "single_choice",
+      "options": [
+        {"value": "standard_10k", "label_ar": "10kHz إلى 20kHz (سرعة اعتيادية)", "desc_ar": "كافية للمنتجات على السيور وحساب الأطوال العادية"},
+        {"value": "high_100k_200k", "label_ar": "100kHz إلى 200kHz (فائق السرعة)", "desc_ar": "للمحركات السريعة والتغذية المجهرية"}
+      ],
+      "skip_if": [{"question_id": "Q25", "answer_equals": "no"}],
+      "maps_to_field": "hsc_frequency",
+      "weight": 10
+    },
+    {
+      "id": "Q31",
+      "section": "motion_control",
+      "text_ar": "هل تحتاج وظائف استيفاء المسار المتزامن (Interpolation)؟",
+      "subtext_ar": "لحركة متزامنة بين محورين لرسم قوس أو خط مائل (CNC/G-Code)",
+      "type": "single_choice",
+      "options": [
+        {"value": "yes", "label_ar": "نعم، حركة مسار متزامنة", "desc_ar": "معالجات حركة تخصصية"},
+        {"value": "no", "label_ar": "لا، حركة موضعية عادية (Point-to-Point)", "desc_ar": "كافية جداً لماكينات التعبئة والنقل"}
+      ],
+      "skip_if": [{"question_id": "Q25", "answer_equals": "no"}],
+      "maps_to_field": "interpolation_req",
+      "weight": 10
+    },
+    {
+      "id": "Q32",
+      "section": "communication",
+      "text_ar": "هل يعتبر توفر منفذ إيثرنت مدمج (Ethernet RJ-45) شرطاً إلزامياً؟",
+      "subtext_ar": "للاتصال بالشبكة المحلية، شاشات HMI، والبرمجة الحديثة",
+      "type": "single_choice",
+      "options": [
+        {"value": "yes", "label_ar": "نعم، منفذ Ethernet إلزامي في المعالج", "desc_ar": "يستبعد الأجهزة القديمة التي تعتمد على المنافذ التسلسلية فقط"},
+        {"value": "no", "label_ar": "لا، يكفي منفذ برمجة USB أو تسلسلي RS-485", "desc_ar": "يسمح بالخيارات الاقتصادية مثل Delta DVP أو Zelio"}
+      ],
+      "maps_to_field": "ethernet_mandatory",
+      "weight": 30
+    },
+    {
+      "id": "Q33",
+      "section": "communication",
+      "text_ar": "ما هو بروتوكول الاتصال الشبكي المفضل لديك؟",
+      "subtext_ar": "يحدد تطابق حقل `communication` في قاعدة المعرفة",
+      "type": "single_choice",
+      "options": [
+        {"value": "Ethernet", "label_ar": "Modbus TCP / Ethernet عام (شائع ومفتوح)", "desc_ar": "متوافق مع كل الشاشات والأنظمة"},
+        {"value": "Profinet", "label_ar": "Profinet / Profibus (معيار Siemens المتقدم)", "desc_ar": "سرعة وتكامل فائق في المصانع الأوروبية"},
+        {"value": "Modbus RTU", "label_ar": "Modbus RTU (RS-485 تسلسلي اقتصادي)", "desc_ar": "مثالي لربط عدادات الطاقة والإنفرترات بكلفة منخفضة"},
+        {"value": "EtherNet/IP", "label_ar": "EtherNet/IP (معيار Rockwell / Allen-Bradley)", "desc_ar": "شائع في المنشآت التي تعتمد المعايير الأمريكية"},
+        {"value": "CANopen", "label_ar": "CANopen / CC-Link", "desc_ar": "شائع في الماكينات الميكانيكية وشبكات ميتسوبيشي وشنايدر"}
+      ],
+      "maps_to_field": "preferred_protocol",
+      "weight": 25
+    },
+    {
+      "id": "Q34",
+      "section": "communication",
+      "text_ar": "كيف سيتم ربط شاشة المشغل والتحكم (HMI)؟",
+      "subtext_ar": "تحديد مسار الربط بين لوحة التشغيل والمعالج",
+      "type": "single_choice",
+      "options": [
+        {"value": "ethernet_hmi", "label_ar": "عبر كابل إيثرنت سريع (Ethernet)", "desc_ar": "استجابة لحظية وسهولة إعداد العناوين IP"},
+        {"value": "serial_hmi", "label_ar": "عبر اتصال تسلسلي RS-485 / RS-232", "desc_ar": "خيار اقتصادي للشاشات البسيطة"},
+        {"value": "no_hmi", "label_ar": "لا توجد شاشة (أزرار ومفاتيح تقليدية)", "desc_ar": "لوحة مفاتيح ولمبات بيان فقط"}
+      ],
+      "maps_to_field": "hmi_type",
+      "weight": 10
+    },
+    {
+      "id": "Q35",
+      "section": "communication",
+      "text_ar": "هل تشترط دعم خادم OPC UA مدمج (OPC UA Server)؟",
+      "subtext_ar": "المعيار العالمي للصناعة 4.0 لربط أنظمة SCADA و MES وقواعد البيانات",
+      "type": "single_choice",
+      "options": [
+        {"value": "yes", "label_ar": "نعم، مطلوب للربط بنظام المراقبة الصناعي SCADA", "desc_ar": "متوفر في معالجات متقدمة مثل S7-1500 أو S7-1214"},
+        {"value": "no", "label_ar": "لا أحتاج OPC UA (تشغيل محلي فقط)", "desc_ar": "توفير مالي وعدم تعقيد المعالج"}
+      ],
+      "maps_to_field": "opc_ua_req",
+      "weight": 20
+    },
+    {
+      "id": "Q36",
+      "section": "communication",
+      "text_ar": "هل يتطلب المشروع اتصالاً سحابياً أو إنترنت الأشياء (Cloud IoT / MQTT)؟",
+      "subtext_ar": "لإرسال إشعارات الأعطال والإنتاج للهواتف وتطبيقات الويب",
+      "type": "single_choice",
+      "options": [
+        {"value": "yes", "label_ar": "نعم، مطلوب إرسال بيانات سحابية وتنبيهات", "desc_ar": "أجهزة مثل Siemens LOGO! 8 أو معالجات IoT"},
+        {"value": "no", "label_ar": "لا، شبكة معزولة تماماً داخل المصنع", "desc_ar": "أعلى أمان سيبراني للشبكة الصناعية"}
+      ],
+      "maps_to_field": "cloud_iot_req",
+      "weight": 15
+    },
+    {
+      "id": "Q37",
+      "section": "communication",
+      "text_ar": "هل تحتاج منافذ تسلسلية إضافية (RS-485 / RS-232) لأجهزة طرفية؟",
+      "subtext_ar": "لقراءة موازين، أجهزة باركود، أو أجهزة قياس تدفق",
+      "type": "single_choice",
+      "options": [
+        {"value": "yes", "label_ar": "نعم، ضرورية للأجهزة الطرفية الميدانية", "desc_ar": "يتطلب منافذ تسلسلية مدمجة أو كروت تواصل"},
+        {"value": "no", "label_ar": "لا، لا توجد أجهزة تسلسلية", "desc_ar": "الشبكة الرئيسية تكفي"}
+      ],
+      "maps_to_field": "serial_needed",
+      "weight": 10
+    },
+    {
+      "id": "Q38",
+      "section": "power_environment",
+      "text_ar": "ما هو مصدر التغذية الكهربائية المتوفر في لوحة التحكم؟",
+      "subtext_ar": "قاعدة مطابقة حقل `power_supply` للأجهزة",
+      "type": "single_choice",
+      "options": [
+        {"value": "24VDC", "label_ar": "24V DC (تيار مستمر — المعيار الصناعي الآمن)", "desc_ar": "موجود عبر مزود قدرة Power Supply في اللوحة"},
+        {"value": "100-240VAC", "label_ar": "100-240V AC (تيار متردد مباشر 220V)", "desc_ar": "يعمل مباشرة من كهرباء المدينة دون الحاجة لمحول"},
+        {"value": "Any", "label_ar": "أي خيار متاح (سيتم تجهيز اللوحة حسب الـ PLC)", "desc_ar": "مرونة كاملة في التغذية"}
+      ],
+      "maps_to_field": "power_supply_pref",
+      "weight": 20
+    },
+    {
+      "id": "Q39",
+      "section": "power_environment",
+      "text_ar": "ما هي درجات الحرارة المتوقعة في كابينة التشغيل؟",
+      "subtext_ar": "لضمان استقرار المعالج وعدم تهنيجه بالحرارة",
+      "type": "single_choice",
+      "options": [
+        {"value": "normal_temp", "label_ar": "معتدلة ومكيفة (0°C إلى 40°C)", "desc_ar": "بيئة مثالية لجميع أجهزة التحكم"},
+        {"value": "high_temp", "label_ar": "شديدة الحرارة (تصل إلى 55°C - 60°C)", "desc_ar": "تتطلب معالجات صناعية متينة بدون مراوح تبريد"}
+      ],
+      "maps_to_field": "temp_range",
+      "weight": 5
+    },
+    {
+      "id": "Q40",
+      "section": "power_environment",
+      "text_ar": "ما هو معيار الحماية ضد الغبار والرطوبة المطلوب (IP Rating)؟",
+      "subtext_ar": "تصنيف حماية غلاف وحدة المعالجة",
+      "type": "single_choice",
+      "options": [
+        {"value": "IP20", "label_ar": "IP20 (المعيار القياسي للتركيب داخل اللوحات)", "desc_ar": "محمي ضد اللمس بالأصابع داخل كابينة مغلقة"},
+        {"value": "IP65", "label_ar": "IP65/IP67 (حماية كاملة من السوائل والغبار)", "desc_ar": "تركيب خارجي بدون كابينة (حلول تخصصية نادرة)"}
+      ],
+      "maps_to_field": "ip_rating",
+      "weight": 5
+    },
+    {
+      "id": "Q41",
+      "section": "power_environment",
+      "text_ar": "هل تشترط جهة الاعتماد توفر شهادات مطابقة دولية معينة؟",
+      "subtext_ar": "شهادات أمان للمصانع والمنتجات المصدرة",
+      "type": "single_choice",
+      "options": [
+        {"value": "ce_ul", "label_ar": "CE / UL / cULus (معايير أمان معتمدة دولياً)", "desc_ar": "متوفرة في كل الماركات العالمية المختارة"},
+        {"value": "standard", "label_ar": "معايير الجودة الصناعية العامة", "desc_ar": "الاستخدام المحلي"}
+      ],
+      "maps_to_field": "certifications",
+      "weight": 5
+    },
+    {
+      "id": "Q42",
+      "section": "power_environment",
+      "text_ar": "هل توجد مغيرات سرعة (Inverters) أو خطوط لحام تسبب تشويشاً كهرومغناطيسياً (EMC)؟",
+      "subtext_ar": "التشويش يستلزم معالجات ذات عزل كهرومغناطيسي صناعي عالٍ",
+      "type": "single_choice",
+      "options": [
+        {"value": "yes", "label_ar": "نعم، توجد محركات ضخمة وتشويش مرتفع", "desc_ar": "يتطلب عزل تأريض صارم ومعالجات ألمانية/يابانية"},
+        {"value": "no", "label_ar": "لا، بيئة هادئة كهرومغناطيسياً", "desc_ar": "أحمال عادية"}
+      ],
+      "maps_to_field": "emc_noise",
+      "weight": 5
+    },
+    {
+      "id": "Q43",
+      "section": "budget_expansion_brand",
+      "text_ar": "ما هو سقف الميزانية التقديرية المخصصة لوحدة الـ PLC فقط؟",
+      "subtext_ar": "قاعدة ترجيح محورية لمطابقة فئة التسعير `price_tier`",
+      "type": "single_choice",
+      "options": [
+        {"value": "Budget", "label_ar": "اقتصادية (أقل من 200$) — توفير مالي أقصى", "desc_ar": "Delta DVP, Zelio, LOGO!, LS Master-K, Fatek"},
+        {"value": "Medium", "label_ar": "متوسطة (200$ إلى 500$) — أفضل قيمة مقابل المواصفات", "desc_ar": "Siemens S7-1200, Schneider M221, Omron CP1E, LS XGB"},
+        {"value": "High-end", "label_ar": "فئة صناعية عليا (أكثر من 500$) — موثوقية وسرعة للمصانع", "desc_ar": "Siemens S7-1500, Mitsubishi FX5U, Schneider M241"}
+      ],
+      "maps_to_field": "budget_tier",
+      "weight": 25
+    },
+    {
+      "id": "Q44",
+      "section": "budget_expansion_brand",
+      "text_ar": "هل تشترط إمكانية إضافة كروت توسعة (Expansion Modules) مستقبلاً؟",
+      "subtext_ar": "مطابقة حقل `expansion` (True / False) في قاعدة المعرفة",
+      "type": "single_choice",
+      "options": [
+        {"value": "true", "label_ar": "نعم، التوسعة المعيارية إلزامية للتطوير المستقبلي", "desc_ar": "استبعاد أي أجهزة مدمجة غير قابلة للتوسعة"},
+        {"value": "false", "label_ar": "لا، وحدة مدمجة ثابتة كافية ومطلوبة لضغط التكلفة", "desc_ar": "قبول الأجهزة المدمجة المستقلة"}
+      ],
+      "maps_to_field": "expansion_mandatory",
+      "weight": 25
+    },
+    {
+      "id": "Q45",
+      "section": "budget_expansion_brand",
+      "text_ar": "كم عدد كروت التوسعة المتوقع إضافتها على السكة لاحقاً؟",
+      "subtext_ar": "لتقدير قدرة المعالج على تزويد الكروت بتيار الناقل الداخلي",
+      "type": "single_choice",
+      "options": [
+        {"value": "1-2", "label_ar": "كرت إلى كرتين إضافيين (توسعة بسيطة)", "desc_ar": "إضافة كرت أنالوج أو كرت مخارج إضافي"},
+        {"value": "4-8", "label_ar": "3 إلى 8 كروت توسعة (توسعة واسعة)", "desc_ar": "ماكينة متعددة المراحل تتطلب سعة ناقل قوية"},
+        {"value": "distributed_io", "label_ar": "عقد شبكية موزعة (Distributed I/O - ET200)", "desc_ar": "توزيع الكروت على مسافات بعيدة عبر إيثرنت"}
+      ],
+      "skip_if": [{"question_id": "Q44", "answer_equals": "false"}],
+      "maps_to_field": "expansion_capacity",
+      "weight": 10
+    },
+    {
+      "id": "Q46",
+      "section": "budget_expansion_brand",
+      "text_ar": "هل تفضل علامة تجارية (Brand) معينة تم اعتمادها مسبقاً في منشأتك؟",
+      "subtext_ar": "ترجيح الجهاز الفائز حسب العلامة التجارية المفضلة",
+      "type": "single_choice",
+      "options": [
+        {"value": "Any", "label_ar": "أي علامة تجارية موثوقة (الأولوية للأعلى تطابقاً تقنياً)", "desc_ar": "نظام حيادي يختار الأنسب هندسياً"},
+        {"value": "Siemens", "label_ar": "Siemens (ألمانيا) — الرائدة عالمياً وأكثر انتشاراً", "desc_ar": "بيئة TIA Portal وثبات فائق"},
+        {"value": "Schneider Electric", "label_ar": "Schneider Electric (فرنسا) — مرونة وجودة أوروبية", "desc_ar": "سلسلة Modicon الشهيرة"},
+        {"value": "Delta", "label_ar": "Delta Electronics (تايوان) — بطل التكلفة الاقتصادية", "desc_ar": "وفر مالي وسهولة صيانة"},
+        {"value": "Omron", "label_ar": "Omron (اليابان) — اعتمادية وموثوقية يابانية صلبة", "desc_ar": "استقرار في البيئات الصناعية"},
+        {"value": "Mitsubishi", "label_ar": "Mitsubishi Electric (اليابان) — قوة ماكينات التصنيع", "desc_ar": "سلسلة FX الرائدة"},
+        {"value": "LS Electric", "label_ar": "LS Electric (كوريا الجنوبية) — أداء كوري منافس", "desc_ar": "حجم نحيف وسعر ممتاز"},
+        {"value": "Allen-Bradley", "label_ar": "Allen-Bradley / Rockwell (أمريكا) — المعيار الأمريكي", "desc_ar": "سلسلة Micro800 المتطورة"},
+        {"value": "Fatek", "label_ar": "Fatek (تايوان) — متانة ماكينات البلاستيك", "desc_ar": "سعر اقتصادي جداً وعمر افتراضي طويل"}
+      ],
+      "maps_to_field": "preferred_brand",
+      "weight": 20
+    },
+    {
+      "id": "Q47",
+      "section": "budget_expansion_brand",
+      "text_ar": "ما هو بلد المنشأ المفضل للعتاد الصناعي؟",
+      "subtext_ar": "ترجيح هندسي حسب سياسة المشتريات في المنشأة",
+      "type": "single_choice",
+      "options": [
+        {"value": "Any", "label_ar": "أي بلد منشأ موثوق صناعياً", "desc_ar": "حيادية تامة"},
+        {"value": "Germany", "label_ar": "ألمانيا / أوروبا (Germany / France)", "desc_ar": "أعلى معايير الجودة الصارمة"},
+        {"value": "Japan", "label_ar": "اليابان (Japan)", "desc_ar": "أعلى معايير المتانة والاعتمادية"},
+        {"value": "Taiwan_Korea", "label_ar": "تايوان أو كوريا الجنوبية (Taiwan / South Korea)", "desc_ar": "توازن رائع بين السعر والجودة"},
+        {"value": "USA", "label_ar": "الولايات المتحدة الأمريكية (USA)", "desc_ar": "معايير Rockwell الصناعية"}
+      ],
+      "maps_to_field": "preferred_country",
+      "weight": 15
+    },
+    {
+      "id": "Q48",
+      "section": "budget_expansion_brand",
+      "text_ar": "ما مدى أهمية توفر الدعم الفني وقطع الغيار في السوق المحلي؟",
+      "subtext_ar": "لتجنب توقف خطوط الإنتاج أثناء تعطل جهاز غير متوفر",
+      "type": "single_choice",
+      "options": [
+        {"value": "critical_local", "label_ar": "أولوية قصوى — يجب أن يكون متوفراً بوفرة في السوق المحلي", "desc_ar": "تفضيل سيمنز ودلتا وشنايدر الأكثر توفراً محلياً"},
+        {"value": "can_import", "label_ar": "عادي — يمكن استيراد قطع الغيار عند الحاجة", "desc_ar": "إتاحة كافة الماركات العالمية"}
+      ],
+      "maps_to_field": "local_spare_importance",
+      "weight": 10
+    },
+    {
+      "id": "Q49",
+      "section": "budget_expansion_brand",
+      "text_ar": "ما هي بيئة البرمجة والتطوير المفضلة لطاقم الصيانة لديك؟",
+      "subtext_ar": "لتسهيل الصيانة المستقبلية وتقليل تكلفة تدريب المهندسين",
+      "type": "single_choice",
+      "options": [
+        {"value": "tia_portal", "label_ar": "TIA Portal (Siemens)", "desc_ar": "البيئة الموحدة الأكثر شيوعاً"},
+        {"value": "ecostruxure", "label_ar": "EcoStruxure Machine Expert (Schneider)", "desc_ar": "بيئة سهلة وسريعة"},
+        {"value": "ispsoft", "label_ar": "ISPSoft / WPLSoft (Delta)", "desc_ar": "برامج مجانية وخفيفة جداً"},
+        {"value": "sysmac_cx", "label_ar": "CX-Programmer / Sysmac Studio (Omron)", "desc_ar": "بيئة يابانية قوية"},
+        {"value": "gx_works", "label_ar": "GX Works (Mitsubishi)", "desc_ar": "بيئة برمجة ميتسوبيشي"},
+        {"value": "connected_components", "label_ar": "Connected Components Workbench (Rockwell)", "desc_ar": "بيئة مجانية لـ Micro800"},
+        {"value": "any_ide", "label_ar": "أي بيئة برمجية (الفريق مؤهل للتعامل مع الكل)", "desc_ar": "مرونة كاملة"}
+      ],
+      "maps_to_field": "preferred_ide",
+      "weight": 10
+    },
+    {
+      "id": "Q50",
+      "section": "budget_expansion_brand",
+      "text_ar": "ما هي لغة البرمجة الأساسية المطلوبة وفق معيار IEC 61131-3؟",
+      "subtext_ar": "لغات البرمجة القياسية المعتمدة للأتمتة",
+      "type": "single_choice",
+      "options": [
+        {"value": "ladder", "label_ar": "المخطط السلمي (Ladder Diagram - LD)", "desc_ar": "اللغة القياسية الكلاسيكية المدعومة في كل أجهزة العالم"},
+        {"value": "structured_text", "label_ar": "النص الهيكلي (Structured Text - ST)", "desc_ar": "شبيهة بلغة C/Pascal للحسابات المعقدة"},
+        {"value": "fbd", "label_ar": "مخطط البلوكات الوظيفية (Function Block Diagram - FBD)", "desc_ar": "شائعة في أنظمة التحكم التماثلي والتحكم الذكي"}
+      ],
+      "maps_to_field": "programming_language",
+      "weight": 5
+    }
+  ]
+}
