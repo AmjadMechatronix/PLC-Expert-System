@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>لوحة التوصية الهندسية المعتمدة — مستشار PLC الذكي</title>
+  
+  <!-- Google Fonts الموحدة مع باقي الصفحات: Cairo, IBM Plex Sans Arabic, JetBrains Mono -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS v3 بتكوين الهوية الموحدة -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'Cairo', 'sans-serif'],
+            cairo: ['Cairo', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'Consolas', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              primary: '#0284c7',
+              cyan: '#06b6d4',
+              dark: '#0f172a',
+              surface: '#0f172a'
+            }
+          },
+          boxShadow: {
+            'soft-card': '0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04)',
+            'soft-card-sm': '0 4px 12px -2px rgba(15, 23, 42, 0.05)',
+            'glow-sky': '0 10px 25px -5px rgba(2, 132, 199, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style data-purpose="layout">
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .tablet-bezel {
+      box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.12), 
+                  0 0 0 12px #1e293b, 
+                  0 0 0 14px #334155;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .card-transition {
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hardware-ground-shadow {
+      position: absolute;
+      bottom: 16px;
+      left: 10%;
+      right: 10%;
+      height: 36px;
+      background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.22) 0%, rgba(30, 41, 59, 0.08) 50%, rgba(241, 245, 249, 0) 75%);
+      filter: blur(8px);
+      z-index: 10;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0] text-slate-800 flex items-center justify-center p-3 sm:p-5 md:p-7 antialiased selection:bg-brand-primary selection:text-white">
+
+  <!-- الحاوية الرئيسية بإطار التابلت الصناعي المتناسق مع باقي الشاشات -->
+  <main class="relative w-full max-w-[1380px] bg-white rounded-[2.5rem] tablet-bezel shadow-2xl p-5 sm:p-7 md:p-8 border border-slate-200/80 overflow-hidden flex flex-col justify-between" data-purpose="app-viewport">
+
+    <!-- شريط الرأس والتبويبات العلوية -->
+    <header class="flex flex-col lg:flex-row items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100" data-purpose="dashboard-header">
+
+      <!-- الشعار وهوية النظام الموحدة -->
+      <div class="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-start">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-brand-primary flex items-center justify-center text-white shadow-md shadow-sky-500/25 transition-transform hover:scale-105 cursor-pointer">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base font-bold tracking-tight text-slate-900 font-cairo">مستشار <span class="text-brand-primary">PLC</span> الذكي</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-brand-primary border border-sky-200/60 font-mono">v2.4</span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">اللوحة الهندسية المعتمدة | إشراف د. أحمد العرشي</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- أزرار التبويبات المتناسقة -->
+      <nav class="flex items-center bg-slate-100 p-1.5 rounded-full border border-slate-200/70 text-xs sm:text-sm font-bold w-full sm:w-auto justify-center" data-purpose="segment-navigation">
+        <button id="tabWinnerBtn" onclick="switchViewTab('winner')" class="px-5 sm:px-6 py-2 rounded-full bg-white text-slate-900 shadow-sm border border-slate-200/60 transition-all duration-200">
+          التوصية المعتمدة
+        </button>
+        <button id="tabAlternativesBtn" onclick="switchViewTab('alternatives')" class="px-5 sm:px-6 py-2 rounded-full text-slate-600 hover:text-brand-primary transition-colors">
+          البدائل المقارنة (<span id="altCountLabel">2</span>)
+        </button>
+        <button id="tabNetworkBtn" onclick="switchViewTab('network')" class="px-5 sm:px-6 py-2 rounded-full text-slate-600 hover:text-brand-primary transition-colors">
+          المخطط الشبكي
+        </button>
+      </nav>
+
+      <!-- أدوات التنقل والرجوع -->
+      <div class="flex items-center gap-2.5" data-purpose="system-utilities">
+        <!-- زر الرجوع لتعديل الأسئلة -->
+        <a href="/questions" class="flex items-center gap-2 bg-slate-50 hover:bg-sky-50 hover:text-brand-primary px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 transition-all active:scale-95 group" title="الرجوع لشاشة الأسئلة وتعديل المتطلبات">
+          <svg class="w-4 h-4 rtl:rotate-180 text-brand-primary group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+          <span>تعديل الإجابات</span>
+        </a>
+
+        <!-- اسم المشروع -->
+        <div class="hidden sm:flex items-center gap-2 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-slate-400">المشروع:</span>
+          <span id="headerProjectName" class="text-slate-900 font-bold max-w-[140px] truncate">خط تعبئة وتغليف آلي</span>
+        </div>
+
+        <!-- زر بدء تقييم جديد -->
+        <a href="/" class="w-10 h-10 rounded-xl bg-slate-50 hover:bg-sky-50 text-slate-600 hover:text-brand-primary flex items-center justify-center transition-all border border-slate-200" title="بدء تقييم جديد">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════
+         التبويب 1: التوصية المعتمدة وعرض المتحكم
+    ═══════════════════════════════════════════════════ -->
+    <div id="viewWinner" class="grid grid-cols-12 gap-5 lg:gap-7 items-start" data-purpose="hero-stage">
+
+      <!-- تفاصيل الطراز الفائز ومنصة العرض الميداني -->
+      <div class="col-span-12 lg:col-span-8 flex flex-col justify-between relative order-1" data-purpose="hardware-hero">
+        <div class="z-20 space-y-2.5">
+          <div class="flex items-baseline gap-3">
+            <h1 id="winnerModelTitle" class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-900 font-cairo">
+              {{ winner.brand }} {{ winner.model }}
+            </h1>
+            <span id="winnerMatchScoreBadge" class="text-xs sm:text-sm font-mono font-bold text-white bg-gradient-to-r from-sky-600 to-cyan-600 px-3.5 py-1 rounded-xl shadow-md shadow-sky-500/20">
+              {{ result.score }}% Match
+            </span>
+          </div>
+          <p id="winnerSubtitle" class="text-xs sm:text-sm font-semibold text-slate-500">
+            سلسلة {{ winner.series }} • {{ winner.features_ar }}
+          </p>
+          
+          <!-- بطاقات المواصفات السريعة في الأعلى -->
+          <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono" data-purpose="technical-badges">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 font-bold">
+              <span class="w-2 h-2 rounded-full bg-brand-primary"></span>
+              <span class="text-[10px] text-slate-400 font-sans">الخرج:</span>
+              <span class="text-slate-900">{{ winner.output_type }}</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 font-bold">
+              <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+              <span class="text-[10px] text-slate-400 font-sans">التغذية:</span>
+              <span class="text-slate-900">{{ winner.power_supply }}</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 font-bold">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              <span class="text-slate-900 font-sans">{{ 'قابل للتوسعة' if winner.expansion else 'مدمج (Compact)' }}</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700 font-bold">
+              <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+              <span class="text-slate-900">{{ winner.communication[0] if winner.communication else 'Standalone' }}</span>
+            </span>
+            <span class="mr-2 text-xs font-sans font-medium text-slate-500">
+              السعر التقديري: <strong class="text-slate-900 font-mono">${{ winner.price_usd }}</strong> (فئة {{ winner.price_tier }})
+            </span>
+          </div>
+        </div>
+
+        <!-- منصة العرض للمتحكم الصناعي -->
+        <div class="relative w-full my-4 flex items-center justify-center py-2" data-purpose="hardware-stage">
+          <div class="hardware-ground-shadow"></div>
+          <img alt="{{ winner.model }} PLC" 
+               class="relative z-10 w-full max-w-[520px] lg:max-w-[580px] max-h-[280px] object-contain drop-shadow-[0_15px_20px_rgba(15,23,42,0.14)] transition-transform duration-300 hover:scale-[1.02]" 
+               src="{{ url_for('static', filename='images/plcs/' + (winner.image.replace('.png', '.svg') if winner.image.endswith('.png') else winner.image)) }}"
+               onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/plcs/default_plc.svg') }}';">
+        </div>
+      </div>
+
+      <!-- بطاقة المستشار الذكي وطبقة التفسير (Explanation Trace) -->
+      <section class="col-span-12 lg:col-span-4 z-30 order-2" data-purpose="ai-industrial-assistant">
+        <div class="bg-slate-50/90 rounded-3xl p-5 border border-slate-200/80 shadow-soft-card flex flex-col justify-between gap-4">
+          
+          <!-- ترويسة بطاقة المستشار -->
+          <div class="flex items-center justify-between border-b border-slate-200/80 pb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-sky-50 border border-sky-200/70 text-brand-primary flex items-center justify-center font-bold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 font-cairo">المستشار الذكي AI</h3>
+                <p class="text-[11px] text-slate-500 font-medium">سجل الاستدلال الهندسي (Explanation Trace)</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-mono font-bold bg-sky-100/70 text-brand-primary border border-sky-200 px-2 py-0.5 rounded-lg">VERIFIED</span>
+          </div>
+
+          <!-- قائمة مبررات الفوز والترشيح -->
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200/70 shadow-sm max-h-[160px] overflow-y-auto custom-scrollbar">
+            <h4 class="text-xs font-bold text-slate-800 mb-2 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-brand-primary"></span>
+              أسباب ترشيح وفوز هذا الطراز:
+            </h4>
+            <ul class="space-y-1.5 text-xs text-slate-600 leading-relaxed font-medium">
+              {% for reason in result.justification %}
+              <li class="flex items-start gap-1.5">
+                <span class="text-brand-primary font-bold text-sm leading-none">•</span>
+                <span>{{ reason }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <!-- ملخص الميزانية والتوسعة -->
+          <div class="grid grid-cols-2 gap-2" data-purpose="assistant-actions">
+            <div class="p-3 rounded-2xl bg-white border border-slate-200/70 shadow-sm text-right">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-slate-800">فئة الميزانية</span>
+                <span class="text-[10px] font-bold text-brand-primary bg-sky-50 px-1.5 py-0.5 rounded font-mono">{{ winner.price_tier }}</span>
+              </div>
+              <p class="text-[11px] text-slate-500 font-medium">${{ winner.price_usd }} تقريبي</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-white border border-slate-200/70 shadow-sm text-right">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-slate-800">التوسعة المعيارية</span>
+                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-mono">
+                  {{ "مدعوم" if winner.expansion else "مدمج" }}
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 font-medium">{{ "كروت إضافية متاحة" if winner.expansion else "حجم ثابت مدمج" }}</p>
+            </div>
+          </div>
+
+          <!-- مربع الاستفسار التفاعلي بتصميم الهوية الموحدة -->
+          <div class="bg-white rounded-2xl p-1.5 border border-slate-200/70 shadow-sm">
+            <div class="flex items-center justify-between gap-1.5">
+              <input type="text" id="aiConsultInput" value="ما هي الماركات البديلة لهذا المعالج؟" class="w-full bg-transparent border-0 text-xs text-slate-800 placeholder-slate-400 focus:ring-0 focus:outline-none pr-2" placeholder="اسأل المستشار الصناعي...">
+              <button onclick="triggerAiExplanation()" class="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-brand-primary hover:bg-sky-700 text-white text-xs font-bold shadow-md shadow-sky-500/20 transition-all transform active:scale-95 shrink-0">
+                <span>استفسار</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
+         التبويب 2: البدائل المقارنة
+    ═══════════════════════════════════════════════════ -->
+    <div id="viewAlternatives" class="hidden min-h-[460px]">
+      <div class="mb-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 font-cairo mb-0.5">مصفوفة المقارنة مع أفضل البدائل الهندسية</h2>
+        <p class="text-xs text-slate-500 font-medium">تم فرز البدائل وترتيبها بعد استبعاد الأجهزة غير المتوافقة وفق محرك الاستدلال للأمام.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {% for alt in result.alternatives %}
+        <div class="bg-slate-50/90 rounded-3xl p-5 border border-slate-200/80 shadow-soft-card hover:border-brand-primary/40 transition-all">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200/80 mb-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 bg-white rounded-2xl border border-slate-200 p-2 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                <img src="{{ url_for('static', filename='images/plcs/' + (alt.plc.image.replace('.png', '.svg') if alt.plc.image.endswith('.png') else alt.plc.image)) }}" 
+                     alt="{{ alt.plc.model }}"
+                     class="max-w-full max-h-full object-contain"
+                     onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/plcs/default_plc.svg') }}';">
+              </div>
+              <div>
+                <span class="text-[11px] font-mono font-bold text-slate-400 uppercase">{{ alt.plc.brand }}</span>
+                <h3 class="text-base font-bold text-slate-900 font-cairo">{{ alt.plc.model }}</h3>
+              </div>
+            </div>
+            <div class="text-left">
+              <span class="text-xl font-mono font-black text-brand-primary">{{ alt.score }}%</span>
+              <span class="block text-[10px] text-slate-400 font-mono">فارق: -{{ alt.diff_from_winner }}%</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs mb-3">
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200/60">
+              <span class="text-slate-400 block text-[10px]">المداخل/المخارج:</span>
+              <strong class="text-slate-800">{{ alt.plc.di }} DI / {{ alt.plc.do }} DO ({{ alt.plc.output_type }})</strong>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200/60">
+              <span class="text-slate-400 block text-[10px]">السعر التقديري:</span>
+              <strong class="text-slate-800">${{ alt.plc.price_usd }} ({{ alt.plc.price_tier }})</strong>
+            </div>
+          </div>
+
+          <div class="text-xs text-slate-600 bg-white p-3 rounded-xl border border-slate-200/60">
+            <strong class="text-slate-800 block mb-1">مبررات الترشيح كبديل:</strong>
+            <ul class="space-y-1">
+              {% for r in alt.why_alternative %}
+              <li class="flex items-start gap-1">
+                <span class="text-brand-primary">•</span>
+                <span>{{ r }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
+         التبويب 3: المخطط الشبكي
+    ═══════════════════════════════════════════════════ -->
+    <div id="viewNetwork" class="hidden min-h-[460px]">
+      <div class="mb-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 font-cairo mb-0.5">المخطط الطوبولوجي لشبكة التحكم الصناعي</h2>
+        <p class="text-xs text-slate-500 font-medium">موقع وحدة {{ winner.brand }} {{ winner.model }} ضمن بنية الربط الميداني (Level 1 & Level 2).</p>
+      </div>
+
+      <div class="bg-slate-50/90 rounded-3xl p-6 border border-slate-200/80 shadow-soft-card flex flex-col items-center">
+        <div class="w-full max-w-2xl bg-slate-900 text-white rounded-2xl p-6 border border-slate-700 shadow-xl">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-800 text-center">
+            <div class="w-1/3 bg-slate-800 p-2.5 rounded-xl border border-slate-700">
+              <span class="text-[10px] text-sky-400 block font-mono">SUPERVISORY (L2)</span>
+              <strong class="text-xs">HMI / SCADA Panel</strong>
+            </div>
+            <span class="text-slate-400 font-mono text-xs">Ethernet / Modbus TCP ➔</span>
+            <div class="w-1/3 bg-sky-950/70 border border-brand-primary p-2.5 rounded-xl">
+              <span class="text-[10px] text-sky-300 block font-mono">CONTROLLER (L1)</span>
+              <strong class="text-xs text-white">{{ winner.model }}</strong>
+            </div>
+          </div>
+
+          <div class="pt-4 flex items-center justify-around text-center text-xs">
+            <div class="bg-slate-800/80 p-2 rounded-xl w-1/4 border border-slate-700">
+              <span class="text-[10px] text-slate-400 block font-mono">SENSORS</span>
+              <span>{{ winner.di }}x DI (24VDC)</span>
+            </div>
+            <div class="bg-slate-800/80 p-2 rounded-xl w-1/4 border border-slate-700">
+              <span class="text-[10px] text-slate-400 block font-mono">ACTUATORS</span>
+              <span>{{ winner.do }}x DO ({{ winner.output_type }})</span>
+            </div>
+            <div class="bg-slate-800/80 p-2 rounded-xl w-1/4 border border-slate-700">
+              <span class="text-[10px] text-slate-400 block font-mono">DRIVES / SERVO</span>
+              <span>{{ winner.pulse_outputs }}x PTO / {{ winner.hsc }}x HSC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
+         البطاقات التقنية الـ 4 السفلية بتصميم موحد وأنيق
+    ═══════════════════════════════════════════════════ -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-4 border-t border-slate-100" data-purpose="telemetry-widgets">
+      
+      <!-- الوحدة 1: زمن المسح والتردد -->
+      <div class="bg-slate-50/90 rounded-2xl p-4 border border-slate-200/80 shadow-soft-card-sm flex flex-col justify-between hover:border-brand-primary/40 transition-all group">
+        <div>
+          <div class="flex items-center justify-between pb-2.5 border-b border-slate-200/70 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-primary animate-pulse"></span>
+              <h4 class="text-xs font-bold text-slate-700 tracking-tight">زمن المسح والتردد (OB1)</h4>
+            </div>
+            <span class="text-[10px] font-bold bg-sky-50 text-brand-primary px-2 py-0.5 rounded-full border border-sky-200/60">استقرار عالي</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mt-1">
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200/70 text-right">
+              <span class="text-[10px] font-semibold text-slate-400 block mb-0.5">زمن المعالجة</span>
+              <div class="flex items-baseline gap-1">
+                <span class="text-xl font-black text-slate-900 font-mono">0.85</span>
+                <span class="text-[10px] font-bold text-slate-500 font-mono">ms</span>
+              </div>
+              <span class="inline-block mt-1 text-[10px] font-mono font-bold text-brand-primary bg-sky-50 px-1.5 py-0.2 rounded">±0.02ms</span>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200/70 text-right">
+              <span class="text-[10px] font-semibold text-slate-400 block mb-0.5">تردد التشغيل</span>
+              <div class="flex items-baseline gap-1">
+                <span class="text-xl font-black text-slate-900 font-mono">1,180</span>
+                <span class="text-[10px] font-bold text-slate-500 font-mono">Hz</span>
+              </div>
+              <span class="inline-block mt-1 text-[10px] font-mono font-bold text-slate-600 bg-slate-100 px-1.5 py-0.2 rounded">1.18 kHz</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2.5 mt-2.5 border-t border-slate-200/70">
+          <span>دقة التزامن Isochronous</span>
+          <span class="font-mono font-bold text-brand-primary">T_dc &lt; 1µs</span>
+        </div>
+      </div>
+
+      <!-- الوحدة 2: الشبكات والربط الصناعي -->
+      <div class="bg-slate-50/90 rounded-2xl p-4 border border-slate-200/80 shadow-soft-card-sm flex flex-col justify-between hover:border-brand-primary/40 transition-all group">
+        <div>
+          <div class="flex items-center justify-between pb-2.5 border-b border-slate-200/70 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-cyan-500 animate-pulse"></span>
+              <h4 class="text-xs font-bold text-slate-700 tracking-tight">الشبكات والربط الصناعي</h4>
+            </div>
+            <span class="text-[10px] font-mono font-bold bg-cyan-50 text-cyan-700 px-2 py-0.5 rounded-full border border-cyan-200/60">Active Link</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mt-1">
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200/70 text-right">
+              <span class="text-[10px] font-semibold text-slate-400 block mb-0.5">البروتوكول الرئيسي</span>
+              <span class="text-xs font-black text-slate-900 font-mono block mt-1 truncate">{{ winner.communication[0] if winner.communication else "Ethernet" }}</span>
+              <span class="inline-block mt-1 text-[10px] font-mono font-bold text-cyan-700 bg-cyan-50 px-1.5 py-0.2 rounded">100 Mbps</span>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200/70 text-right">
+              <span class="text-[10px] font-semibold text-slate-400 block mb-0.5">زمن التذبذب Jitter</span>
+              <div class="flex items-baseline gap-1">
+                <span class="text-xl font-black text-slate-900 font-mono">&lt; 1</span>
+                <span class="text-[10px] font-bold text-slate-500 font-mono">µs</span>
+              </div>
+              <span class="inline-block mt-1 text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded">فائق الدقة</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2.5 mt-2.5 border-t border-slate-200/70">
+          <span>الشبكات الإضافية</span>
+          <span class="font-mono font-bold text-slate-800 truncate max-w-[130px]">{{ winner.communication | join(", ") }}</span>
+        </div>
+      </div>
+
+      <!-- الوحدة 3: نقاط الإدخال/الإخراج والتوسع -->
+      <div class="bg-slate-50/90 rounded-2xl p-4 border border-slate-200/80 shadow-soft-card-sm flex flex-col justify-between hover:border-brand-primary/40 transition-all group">
+        <div>
+          <div class="flex items-center justify-between pb-2.5 border-b border-slate-200/70 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <h4 class="text-xs font-bold text-slate-700 tracking-tight">نقاط الإدخال/الإخراج والتوسع</h4>
+            </div>
+            <span class="text-[10px] font-bold bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full border border-amber-200/60">
+              {{ "قابلة للتوسع" if winner.expansion else "مدمجة مسبقاً" }}
+            </span>
+          </div>
+          <div class="space-y-2 mt-1">
+            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200/70">
+              <span class="text-xs font-bold text-slate-800">قنوات الإشارات</span>
+              <span class="text-xs font-mono font-black text-slate-900 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-200">
+                {{ winner.di }} DI / {{ winner.do }} DO
+              </span>
+            </div>
+            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200/70">
+              <div>
+                <span class="block text-xs font-bold text-slate-800">التغذية الكهربائية</span>
+                <span class="block text-[10px] text-slate-500">الجهد التشغيلي</span>
+              </div>
+              <span class="text-xs font-mono font-black text-brand-primary">{{ winner.power_supply }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2.5 mt-2.5 border-t border-slate-200/70">
+          <span>سكة التثبيت</span>
+          <span class="font-mono font-bold text-brand-primary bg-sky-50 px-2 py-0.5 rounded-md border border-sky-200/60">DIN-Rail 35mm</span>
+        </div>
+      </div>
+
+      <!-- الوحدة 4: الأمان وتصدير التقارير -->
+      <div class="bg-slate-50/90 rounded-2xl p-4 border border-slate-200/80 shadow-soft-card-sm flex flex-col justify-between hover:border-brand-primary/40 transition-all group">
+        <div>
+          <div class="flex items-center justify-between pb-2.5 border-b border-slate-200/70 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <h4 class="text-xs font-bold text-slate-700 tracking-tight">الأمان وتصدير التقارير</h4>
+            </div>
+            <span class="text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200/60">IP20</span>
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-slate-200/70 space-y-1 mt-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium text-slate-500">مستوى السلامة:</span>
+              <span class="font-mono font-bold text-slate-900">SIL 3 / PL e</span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium text-slate-500">المعيار البرمجي:</span>
+              <span class="font-mono font-bold text-slate-900">IEC 61131-3</span>
+            </div>
+          </div>
+        </div>
+        <!-- أزرار الطباعة والتصدير بتصميم راقٍ ومتناسق -->
+        <div class="grid grid-cols-2 gap-2 pt-2.5 mt-2.5 border-t border-slate-200/70">
+          <a href="/api/export/pdf" target="_blank" class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs font-bold shadow-sm transition-all transform active:scale-95" id="pdfExportBtn">
+            <svg class="w-3.5 h-3.5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" x2="8" y1="13" y2="13"></line><line x1="16" x2="8" y1="17" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>طباعة PDF</span>
+          </a>
+          <a href="/api/export/excel" class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs font-bold shadow-sm transition-all transform active:scale-95" id="excelExportBtn">
+            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M8 13h8M8 17h8M10 9h4"></path></svg>
+            <span>تصدير Excel</span>
+          </a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    function switchViewTab(tab) {
+      const vWinner = document.getElementById("viewWinner");
+      const vAlternatives = document.getElementById("viewAlternatives");
+      const vNetwork = document.getElementById("viewNetwork");
+
+      const bWinner = document.getElementById("tabWinnerBtn");
+      const bAlternatives = document.getElementById("tabAlternativesBtn");
+      const bNetwork = document.getElementById("tabNetworkBtn");
+
+      // إخفاء كل التبويبات وإعادة الأزرار للوضع الافتراضي
+      vWinner.classList.add("hidden");
+      vAlternatives.classList.add("hidden");
+      vNetwork.classList.add("hidden");
+
+      [bWinner, bAlternatives, bNetwork].forEach(b => {
+        b.className = "px-5 sm:px-6 py-2 rounded-full text-slate-600 hover:text-brand-primary transition-colors";
+      });
+
+      if (tab === "winner") {
+        vWinner.classList.remove("hidden");
+        bWinner.className = "px-5 sm:px-6 py-2 rounded-full bg-white text-slate-900 shadow-sm border border-slate-200/60 transition-all duration-200";
+      } else if (tab === "alternatives") {
+        vAlternatives.classList.remove("hidden");
+        bAlternatives.className = "px-5 sm:px-6 py-2 rounded-full bg-white text-slate-900 shadow-sm border border-slate-200/60 transition-all duration-200";
+      } else if (tab === "network") {
+        vNetwork.classList.remove("hidden");
+        bNetwork.className = "px-5 sm:px-6 py-2 rounded-full bg-white text-slate-900 shadow-sm border border-slate-200/60 transition-all duration-200";
+      }
+    }
+
+    function triggerAiExplanation() {
+      const input = document.getElementById("aiConsultInput");
+      const text = input.value;
+      alert(`🤖 إجابة المستشار الذكي:\n\nبناءً على محرك الاستدلال للأمام وقاعدة المعرفة، تم اعتماد وحدة {{ winner.brand }} {{ winner.model }} بعد مطابقة شروط التوافق الهندسية ونقاط الدخل والخرج والميزانية بنسبة توافق {{ result.score }}%.`);
+    }
+  </script>
+</body>
+</html>

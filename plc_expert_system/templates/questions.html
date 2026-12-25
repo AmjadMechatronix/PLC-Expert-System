@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>مستشار PLC الذكي — الاستبيان التكيّفي</title>
+
+  <!-- Google Fonts: Cairo, IBM Plex Sans Arabic, JetBrains Mono -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'Cairo', 'sans-serif'],
+            cairo: ['Cairo', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'Consolas', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              primary: '#0284c7',
+              cyan: '#06b6d4',
+              dark: '#0f172a',
+              surface: '#0f172a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- BEGIN: Custom Styles matching code_original_backup.html exactly -->
+  <style data-purpose="base-styling">
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+
+    .card-transition {
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .tablet-bezel {
+      box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.12),
+        0 0 0 12px #1e293b,
+        0 0 0 14px #334155;
+    }
+
+    @keyframes pulse-subtle {
+
+      0%,
+      100% {
+        opacity: 0.9;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.02);
+      }
+    }
+
+    .badge-pulse {
+      animation: pulse-subtle 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body
+  class="min-h-screen bg-gradient-to-br from-[#f8fafc] via-[#f1f5f9] to-[#e2e8f0] text-slate-800 flex items-center justify-center p-3 sm:p-6 md:p-8">
+
+  <!-- BEGIN: Main Tablet Container (identical to code_original_backup.html) -->
+  <main
+    class="w-full max-w-[1240px] aspect-[16/10] min-h-[680px] bg-white rounded-[2.5rem] tablet-bezel overflow-hidden flex flex-col shadow-2xl relative">
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 h-full overflow-hidden">
+
+      <!-- ═══════════════════════════════════════════════════
+           SECTION 1: Interactive Question Area (8 cols)
+      ═══════════════════════════════════════════════════ -->
+      <section
+        class="lg:col-span-8 p-6 sm:p-9 lg:p-11 flex flex-col justify-between h-full bg-white relative z-10 overflow-y-auto">
+
+        <div>
+          <!-- Top bar: Brand logo, Section Badge, and Dynamic Step Progress -->
+          <div class="flex items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-100">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-2.5">
+              <div
+                class="w-9 h-9 rounded-xl bg-brand-primary flex items-center justify-center text-white shadow-md shadow-sky-500/25">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"
+                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="text-lg font-bold tracking-tight text-slate-900 font-cairo">مستشار <span
+                    class="text-brand-primary">PLC</span> الذكي</span>
+                <span
+                  class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-full bg-sky-50 text-brand-primary border border-sky-200/60 font-medium mr-1.5 font-mono">v2.4</span>
+              </div>
+            </div>
+
+            <!-- Current Section Badge -->
+            <div id="sectionBadge"
+              class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-brand-primary"></span>
+              <span id="sectionTitleLabel">نوع النظام والتطبيق</span>
+            </div>
+
+            <!-- Dynamic Steps Counter & Pill Dotted Bars (Y changes adaptively!) -->
+            <div class="flex flex-col items-end gap-1.5" data-purpose="progress-tracker">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-semibold text-slate-400">
+                  السؤال <span id="currentStepNum" class="text-slate-900 font-bold font-mono">1</span> من <span
+                    id="totalStepsNum" class="font-mono text-slate-700 font-bold">28</span>
+                </span>
+              </div>
+              <div id="progressBarPills" class="flex items-center gap-1">
+                <!-- Pills generated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Header Section -->
+          <div class="mt-2 mb-6" data-purpose="question-header">
+            <h1 id="questionTitle"
+              class="text-2xl sm:text-3xl lg:text-[2.05rem] font-black text-slate-900 leading-tight mb-2">
+              ما نوع النظام الذي تريد التحكم به؟
+            </h1>
+            <p id="questionSubtitle" class="text-sm sm:text-base text-slate-500 leading-relaxed max-w-xl">
+              اختر نوع وتصنيف الماكينة أو المنظومة لمطابقة المعالج وسرعة دورة المعالجة (Scan Time) وسعة الذاكرة
+              تلقائياً.
+            </p>
+          </div>
+
+          <!-- Answer Selection Grid (Exact styling from code_original_backup.html) -->
+          <div class="relative bg-slate-50/70 p-3 sm:p-4 rounded-3xl border border-slate-200/70">
+            <div id="cardsGrid"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 custom-scrollbar overflow-x-auto pb-1"
+              data-purpose="interactive-answer-cards">
+              <!-- Cards dynamically inserted here with exact classes -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar (Back button, Continue button & skip action) -->
+        <div class="pt-6 mt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4"
+          data-purpose="navigation-footer">
+          <div class="flex items-center gap-3">
+            <!-- Back Button -->
+            <button id="prevBtn" onclick="goToPrevQuestion()"
+              class="px-6 py-2.5 rounded-full border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50 transition-colors shadow-sm active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
+              type="button">
+              السابق
+            </button>
+            <!-- Skip / Default Button -->
+            <button id="skipBtn" onclick="skipCurrentQuestion()"
+              class="text-xs font-medium text-slate-400 hover:text-slate-600 underline-offset-4 hover:underline px-2"
+              type="button">
+              تخطي / لست متأكداً
+            </button>
+          </div>
+
+          <!-- Continue / Primary Button (Vibrant Tech Cobalt pill button) -->
+          <div class="flex items-center gap-2">
+            <button id="nextBtn" onclick="goToNextQuestion()"
+              class="px-9 py-3 rounded-full bg-brand-primary hover:bg-sky-700 text-white font-bold text-sm shadow-lg shadow-sky-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 flex items-center gap-2"
+              type="button">
+              <span id="nextBtnText">متابعة</span>
+              <svg id="nextBtnIcon" class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+                </path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════════════
+           SECTION 2: Side Visual Hero Panel (4 cols)
+           Exact Match to code_original_backup.html
+      ═══════════════════════════════════════════════════ -->
+      <aside
+        class="lg:col-span-4 bg-gradient-to-br from-[#e0f2fe] via-[#dbeafe] to-[#bfdbfe] p-6 lg:p-8 m-3 lg:m-4 rounded-[2rem] flex flex-col justify-between relative overflow-hidden shadow-inner border border-sky-200/80"
+        data-purpose="visual-graphic-panel">
+        <div class="absolute -top-16 -right-16 w-56 h-56 bg-white/50 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-12 w-64 h-64 bg-cyan-300/30 rounded-full blur-3xl pointer-events-none">
+        </div>
+
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="text-xs font-bold text-brand-primary bg-white/80 px-3 py-1 rounded-full shadow-sm">
+
+          </span>
+          <span id="hudActiveCandidate" class="text-xs font-mono font-bold text-slate-700">
+            Scanning 27 PLCs...
+          </span>
+        </div>
+
+        <!-- Graphic representation of smart controller rack in Deep Midnight Navy -->
+        <div class="relative z-10 my-auto py-6 flex flex-col items-center">
+          <div
+            class="relative w-full max-w-[260px] bg-slate-900 text-white rounded-2xl p-5 shadow-2xl border-4 border-slate-800/80">
+            <!-- Header of PLC module -->
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+              </div>
+              <span id="hudCpuModel" class="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-wider">CPU
+                ACTIVE</span>
+            </div>
+
+            <!-- Animated I/O indicators -->
+            <div class="space-y-2 mb-4 font-mono text-[10px]">
+              <div class="flex items-center justify-between bg-slate-800/80 px-2.5 py-1 rounded">
+                <span class="text-slate-400">RUN / STOP</span>
+                <span id="hudRunState" class="text-cyan-400 font-bold">RUN ACTIVE</span>
+              </div>
+              <div class="flex items-center justify-between bg-slate-800/80 px-2.5 py-1 rounded">
+                <span class="text-slate-400">CYCLE TIME</span>
+                <span id="hudCycleTime" class="text-cyan-400 font-bold">1.2 ms</span>
+              </div>
+              <div class="flex items-center justify-between bg-slate-800/80 px-2.5 py-1 rounded">
+                <span class="text-slate-400">SAFETY SIL3</span>
+                <span class="text-sky-300 font-bold">VERIFIED</span>
+              </div>
+            </div>
+
+            <!-- Hardware ports visualization -->
+            <div class="grid grid-cols-4 gap-1.5 pt-2 border-t border-slate-800">
+              <div id="portDI"
+                class="h-5 bg-cyan-950/80 border border-cyan-400/40 rounded flex items-center justify-center text-[9px] text-cyan-400 font-mono">
+                DI</div>
+              <div id="portDQ"
+                class="h-5 bg-cyan-950/80 border border-cyan-400/40 rounded flex items-center justify-center text-[9px] text-cyan-400 font-mono">
+                DQ</div>
+              <div id="portAI"
+                class="h-5 bg-slate-800 rounded flex items-center justify-center text-[9px] text-slate-400 font-mono">AI
+              </div>
+              <div id="portETH"
+                class="h-5 bg-cyan-950/80 border border-cyan-400/40 rounded flex items-center justify-center text-[9px] text-cyan-400 font-mono">
+                ETH</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Insights card inside side panel -->
+        <div class="relative z-10 bg-white/85 backdrop-blur-md rounded-2xl p-4 border border-white/70 shadow-sm">
+          <div class="flex items-start gap-3">
+            <div
+              class="w-8 h-8 rounded-lg bg-sky-100 text-brand-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round"
+                  stroke-linejoin="round" stroke-width="2"></path>
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold text-slate-900 mb-0.5">توصية فورية بناءً على خيارك</h4>
+              <p id="sideInsightText" class="text-[11px] text-slate-600 leading-normal">
+                الآلات المنفردة تناسب وحدات مدمجة مثل Siemens S7-1200 أو Schneider TM221 لتفادي التكلفة الفائضة.
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- بيانات بنك الأسئلة والأقسام بصيغة JSON آمنة ومقبولة لمحرر الكود والمتصفح -->
+  <script id="questions-data" type="application/json">{{ questions_json | safe }}</script>
+  <script id="sections-data" type="application/json">{{ sections_json | safe }}</script>
+
+  <!-- BEGIN: Interactive Client-Side Engine for Questionnaire -->
+  <script>
+    // استخراج بيانات بنك الأسئلة والأقسام من الوسوم الآمنة
+    const ALL_QUESTIONS = JSON.parse(document.getElementById('questions-data').textContent);
+    const SECTIONS = JSON.parse(document.getElementById('sections-data').textContent);
+
+    // استرجاع معلمات عنوان المشروع إن وجدت من شاشة الدخول
+    const urlParams = new URLSearchParams(window.location.search);
+    const userAnswers = {
+      "Q01": decodeURIComponent(urlParams.get("pName") || "مشروع خط تعبئة وتغليف آلي"),
+      "Q02": decodeURIComponent(urlParams.get("eName") || "مصنع الأتمتة المتقدمة")
+    };
+
+    let activeQuestions = [];
+    let currentIdx = 0;
+
+    // تهيئة الأسئلة الفعالة بتطبيق منطق الاستبعاد (Skip Logic)
+    function recalculateActiveQuestions() {
+      activeQuestions = ALL_QUESTIONS.filter(q => {
+        // إذا كان السؤال يتضمن شرط تخطي skip_if
+        if (q.skip_if && Array.isArray(q.skip_if)) {
+          for (const cond of q.skip_if) {
+            const targetAns = userAnswers[cond.question_id];
+            if (cond.answer_equals && targetAns === cond.answer_equals) return false;
+            if (cond.answer_in && cond.answer_in.includes(targetAns)) return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    // إرجاع خريطة الأقسام
+    const sectionsMap = {};
+    SECTIONS.forEach(s => sectionsMap[s.id] = s.title_ar);
+
+    function renderCurrentQuestion() {
+      recalculateActiveQuestions();
+
+      if (currentIdx >= activeQuestions.length) {
+        submitFinalAssessment();
+        return;
+      }
+
+      const q = activeQuestions[currentIdx];
+      const secTitle = sectionsMap[q.section] || "الاستبيان التقييمي";
+
+      // تحديث العناوين
+      document.getElementById("sectionTitleLabel").textContent = secTitle;
+      document.getElementById("questionTitle").textContent = q.text_ar;
+      document.getElementById("questionSubtitle").textContent = q.subtext_ar || "";
+
+      // تحديث شريط التقدم (الخطوة X من Y المتغير!)
+      document.getElementById("currentStepNum").textContent = currentIdx + 1;
+      document.getElementById("totalStepsNum").textContent = activeQuestions.length;
+
+      // تحديث أزرار التنقل
+      document.getElementById("prevBtn").disabled = (currentIdx === 0);
+
+      if (currentIdx === activeQuestions.length - 1) {
+        document.getElementById("nextBtnText").textContent = "استخراج التوصية المعتمدة";
+      } else {
+        document.getElementById("nextBtnText").textContent = "متابعة";
+      }
+
+      // رسم بطاقات التقدم النقطية (Pills)
+      const pillsWrap = document.getElementById("progressBarPills");
+      pillsWrap.innerHTML = "";
+      const maxPills = Math.min(activeQuestions.length, 12);
+      const stepInterval = Math.max(1, Math.floor(activeQuestions.length / maxPills));
+
+      for (let i = 0; i < maxPills; i++) {
+        const span = document.createElement("span");
+        const activeThresh = Math.floor(currentIdx / stepInterval);
+        if (i <= activeThresh) {
+          span.className = "w-4 h-1.5 rounded-full bg-brand-primary transition-all";
+        } else {
+          span.className = "w-4 h-1.5 rounded-full bg-slate-200 transition-all";
+        }
+        pillsWrap.appendChild(span);
+      }
+
+      // رسم بطاقات الإجابات
+      renderCards(q);
+      updateTelemetrySidebar(q);
+    }
+
+    function renderCards(q) {
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = "";
+
+      const currentSelectedVal = userAnswers[q.id] || (q.options && q.options[0] ? q.options[0].value : "");
+
+      // في حال كان السؤال نصي (Metadata)
+      if (q.type === "text") {
+        grid.className = "grid grid-cols-1 p-2";
+        grid.innerHTML = `
+          <div class="bg-white p-5 rounded-2xl border border-slate-200">
+            <input type="text" id="textAnswerInput" value="${userAnswers[q.id] || q.default || ''}" 
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-primary"
+                   placeholder="اكتب الإجابة هنا...">
+          </div>
+        `;
+        document.getElementById("textAnswerInput").addEventListener("input", (e) => {
+          userAnswers[q.id] = e.target.value;
+        });
+        return;
+      }
+
+      // شبكة بطاقات الاختيارات بتصميم code_original_backup.html الحرفي
+      grid.className = `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-${Math.min(4, q.options.length)} gap-3.5 custom-scrollbar overflow-x-auto pb-1`;
+
+      q.options.forEach((opt, idx) => {
+        const isSelected = (opt.value === currentSelectedVal);
+        const card = document.createElement("div");
+        card.setAttribute("data-value", opt.value);
+        card.setAttribute("data-purpose", "option-card");
+
+        if (isSelected) {
+          userAnswers[q.id] = opt.value;
+          // بطاقة نشطة (Dark Midnight Card مع تفاصيل Cyan Tech)
+          card.className = "answer-card active cursor-pointer relative bg-slate-900 text-white rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[200px] shadow-lg shadow-sky-950/20 border-2 border-slate-900 card-transition transform -translate-y-1";
+          card.innerHTML = `
+            <div class="check-badge absolute top-3.5 left-3.5 w-6 h-6 rounded-full bg-cyan-400 flex items-center justify-center text-slate-950 font-bold shadow-sm">
+              <svg class="w-3.5 h-3.5 text-slate-950 stroke-[3.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-cyan-400 mb-3 mt-1">
+              ${getCardIconSvg(idx)}
+            </div>
+            <div>
+              <h3 class="card-title font-bold text-base leading-snug text-white mb-1">${opt.label_ar}</h3>
+              <p class="card-desc text-xs text-slate-300 leading-relaxed font-normal">${opt.desc_ar || ''}</p>
+            </div>
+          `;
+        } else {
+          // بطاقة بيضاء غير نشطة
+          card.className = "answer-card cursor-pointer relative bg-white text-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[200px] border border-slate-200 shadow-sm hover:shadow-md hover:border-sky-300 card-transition";
+          card.innerHTML = `
+            <div class="check-badge hidden absolute top-3.5 left-3.5 w-6 h-6 rounded-full bg-cyan-400 items-center justify-center text-slate-950 font-bold shadow-sm">
+              <svg class="w-3.5 h-3.5 text-slate-950 stroke-[3.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-sky-50 text-brand-primary flex items-center justify-center mb-3 mt-1">
+              ${getCardIconSvg(idx)}
+            </div>
+            <div>
+              <h3 class="card-title font-bold text-base leading-snug text-slate-900 mb-1">${opt.label_ar}</h3>
+              <p class="card-desc text-xs text-slate-500 leading-relaxed font-normal">${opt.desc_ar || ''}</p>
+            </div>
+          `;
+        }
+
+        card.onclick = () => selectCardOption(q.id, opt.value, card);
+        grid.appendChild(card);
+      });
+    }
+
+    function selectCardOption(questionId, value, clickedCard) {
+      userAnswers[questionId] = value;
+      const allCards = document.querySelectorAll("#cardsGrid .answer-card");
+
+      allCards.forEach(c => {
+        c.className = "answer-card cursor-pointer relative bg-white text-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[200px] border border-slate-200 shadow-sm hover:shadow-md hover:border-sky-300 card-transition";
+        const badge = c.querySelector(".check-badge");
+        if (badge) { badge.classList.add("hidden"); badge.classList.remove("flex"); }
+        const icon = c.querySelector("div:nth-child(2)");
+        if (icon) icon.className = "w-11 h-11 rounded-xl bg-sky-50 text-brand-primary flex items-center justify-center mb-3 mt-1";
+        const title = c.querySelector(".card-title");
+        if (title) title.className = "card-title font-bold text-base leading-snug text-slate-900 mb-1";
+        const desc = c.querySelector(".card-desc");
+        if (desc) desc.className = "card-desc text-xs text-slate-500 leading-relaxed font-normal";
+      });
+
+      clickedCard.className = "answer-card active cursor-pointer relative bg-slate-900 text-white rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[200px] shadow-lg shadow-sky-950/20 border-2 border-slate-900 card-transition transform -translate-y-1";
+      const activeBadge = clickedCard.querySelector(".check-badge");
+      if (activeBadge) { activeBadge.classList.remove("hidden"); activeBadge.classList.add("flex"); }
+      const activeIcon = clickedCard.querySelector("div:nth-child(2)");
+      if (activeIcon) activeIcon.className = "w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-cyan-400 mb-3 mt-1";
+      const activeTitle = clickedCard.querySelector(".card-title");
+      if (activeTitle) activeTitle.className = "card-title font-bold text-base leading-snug text-white mb-1";
+      const activeDesc = clickedCard.querySelector(".card-desc");
+      if (activeDesc) activeDesc.className = "card-desc text-xs text-slate-300 leading-relaxed font-normal";
+
+      updateTelemetrySidebar(activeQuestions[currentIdx]);
+    }
+
+    function goToNextQuestion() {
+      currentIdx++;
+      renderCurrentQuestion();
+    }
+
+    function goToPrevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function skipCurrentQuestion() {
+      const q = activeQuestions[currentIdx];
+      if (q.options && q.options.length > 0) {
+        userAnswers[q.id] = q.options[0].value;
+      }
+      goToNextQuestion();
+    }
+
+    function updateTelemetrySidebar(q) {
+      const insight = document.getElementById("sideInsightText");
+      const portAI = document.getElementById("portAI");
+
+      if (q.section === "analog_io") {
+        insight.textContent = "تتطلب الإشارات التماثلية مداخل 0-10V أو 4-20mA مع ترجيح وحدات مثل S7-1200 أو DVP-SX2.";
+        portAI.className = "h-5 bg-cyan-950/80 border border-cyan-400/40 rounded flex items-center justify-center text-[9px] text-cyan-400 font-mono";
+      } else if (q.section === "motion_control") {
+        insight.textContent = "التحكم بالسيرفو يشترط مخارج ترانزستور سريعة (PTO) بتردد لا يقل عن 100kHz.";
+        document.getElementById("hudRunState").textContent = "SERVO ACTIVE";
+      } else if (q.section === "communication") {
+        insight.textContent = "منفذ Ethernet المدمج يضمن سهولة الربط بشاشات HMI والبرمجة المركزية عن بعد.";
+      } else if (q.section === "budget_expansion_brand") {
+        insight.textContent = "مطابقة فئة الميزانية تضمن أفضل توازن اقتصادي دون المساس بالاعتمادية.";
+      }
+    }
+
+    function getCardIconSvg(idx) {
+      const icons = [
+        `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path><circle cx="12" cy="12" r="3" stroke-width="1.8"></circle></svg>`,
+        `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>`,
+        `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>`,
+        `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.033 8.033 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>`
+      ];
+      return icons[idx % icons.length];
+    }
+
+    // إرسال الإجابات لمحرك الاستدلال للأمام في البايثون
+    function submitFinalAssessment() {
+      document.getElementById("questionTitle").textContent = "جارِ تشغيل محرك الاستدلال للأمام (Forward Chaining)...";
+      document.getElementById("questionSubtitle").textContent = "مطابقة القواعد الصارمة وقواعد الأوزان الهندسية...";
+      document.getElementById("cardsGrid").innerHTML = `
+        <div class="col-span-full flex flex-col items-center justify-center p-12 text-center">
+          <div class="w-12 h-12 border-4 border-brand-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+          <p class="text-slate-600 font-bold text-base">جارِ تحليل 27 جهاز PLC وتوليد التبرير الهندسي...</p>
+        </div>
+      `;
+
+      fetch('/api/recommend', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(userAnswers)
+      })
+        .then(res => res.json())
+        .then(data => {
+          sessionStorage.setItem('plc_expert_result', JSON.stringify(data));
+          window.location.href = '/result';
+        })
+        .catch(err => {
+          console.error("API error:", err);
+          window.location.href = '/result';
+        });
+    }
+
+    // بدء التشغيل
+    renderCurrentQuestion();
+  </script>
+</body>
+
+</html>
